@@ -3,17 +3,20 @@ using UnityEngine;
 
 public class CoinTimer : MonoBehaviour
 {
-    public float timeToBeAlive = 5f;
+    public float timeTilAllowedToBeCollected = 2f;
+
+    public bool canCollect = false;
 
     public void OnEnable()
     {
+        canCollect = false;
         StartCoroutine(Countdown());
     }
 
     public IEnumerator Countdown()
     {
-        yield return new WaitForSeconds(timeToBeAlive);
+        yield return new WaitForSeconds(timeTilAllowedToBeCollected);
         
-        Destroy(gameObject);
+        canCollect = true;
     }
 }

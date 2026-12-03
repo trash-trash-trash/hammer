@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -14,10 +15,23 @@ public class PlayerMovement : MonoBehaviour
     public Transform playerTransform;
 
     public bool canMove = true;
+    
+    [SerializeField] private float sprintMultiplier = 2f;
+    public bool isSprinting = false;
+
+    void Awake()
+    {
+        playerInputs.AnnounceShift += ToggleSprinting;
+    }
 
     public void FlipCanMove(bool input)
     {
         canMove = input;
+    }
+
+    public void ToggleSprinting(bool input)
+    {
+        isSprinting = input;
     }
 
     private void FixedUpdate()
@@ -32,8 +46,9 @@ public class PlayerMovement : MonoBehaviour
 
         Vector3 moveDirection = new Vector3(moveInput.x, 0f, moveInput.y);
 
-        rb.linearVelocity = moveDirection * moveSpeed;
-
+        //add sprint multiplier if sprinting
+        rb.linearVelocity = moveDirection * moveSpeed * (isSprinting ? sprintMultiplier : 1f);
+        
         if (moveDirection.sqrMagnitude > 0.01f)
         {
             Quaternion targetRotation = Quaternion.LookRotation(moveDirection);
@@ -44,5 +59,10 @@ public class PlayerMovement : MonoBehaviour
                 rotationSpeed * Time.fixedDeltaTime
             );
         }
+    }
+
+    private void OnDestroy()
+    {
+        playerInputs.AnnounceShift -= ToggleSprinting;
     }
 }

@@ -31,6 +31,51 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4248256815533172987}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1566789579794806864
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2012558375463407492}
+  - component: {fileID: 180172379633132504}
+  m_Layer: 7
+  m_Name: Menu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &2012558375463407492
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1566789579794806864}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4248256815533172987}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &180172379633132504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1566789579794806864}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aedd1201e175ec04ba4046c61df4a2dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMenuState
+  playerBrain: {fileID: 0}
 --- !u!1 &3590876214340737654
 GameObject:
   m_ObjectHideFlags: 0
@@ -232,6 +277,7 @@ Transform:
   - {fileID: 4362633663861741968}
   - {fileID: 7431102473704226425}
   - {fileID: 6653143356624507431}
+  - {fileID: 2012558375463407492}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8005032171634940520
@@ -254,6 +300,7 @@ MonoBehaviour:
   walkObj: {fileID: 185389160004299513}
   swingObj: {fileID: 7797223660163376774}
   talkObj: {fileID: 4950988858926110500}
+  menuObj: {fileID: 1566789579794806864}
 --- !u!114 &6994053474641353022
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -285,6 +332,8 @@ MonoBehaviour:
   rotationSpeed: 10
   playerTransform: {fileID: 7244824218688079551}
   canMove: 1
+  sprintMultiplier: 2
+  isSprinting: 0
 --- !u!114 &1083240281131238909
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -336,6 +385,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CoinTracker
   currentNumberOfCoins: 0
   maxCoins: 99
+  coinDetectionRadius: 5
+  coinLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  playerPhysicalBody: {fileID: 0}
 --- !u!114 &640932072334915085
 MonoBehaviour:
   m_ObjectHideFlags: 0

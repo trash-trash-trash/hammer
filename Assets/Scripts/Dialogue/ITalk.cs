@@ -7,19 +7,23 @@ public class ITalk : MonoBehaviour
     public GameObject interactionIndicator;
 
     private bool playerInRange;
+    
+    public DialogueManager dialogueManager;
 
-    public List<DialogueLine> dialogue = new List<DialogueLine>();
+    public DialogueSO dialogue;
 
     public event Action<bool> AnnounceStartStopTalking;
 
     private void Start()
     {
+        dialogueManager = DialogueManager.Instance;
         interactionIndicator.SetActive(false);
     }
 
-    public void StartTalking()
+    public virtual void StartTalking()
     {
         AnnounceStartStopTalking?.Invoke(true);
+        dialogueManager.StartConversation(dialogue);
     }
 
     public void StopTalking()
@@ -31,8 +35,8 @@ public class ITalk : MonoBehaviour
     {
         interactionIndicator.SetActive(input);
     }
-    
-    private void OnTriggerEnter(Collider other)
+
+    private void OnTriggerStay(Collider other)
     {
         if (other.CompareTag("Player"))
         {
@@ -41,11 +45,15 @@ public class ITalk : MonoBehaviour
             PlayerTalk playerTalk = other.gameObject.GetComponentInParent<PlayerTalk>();
             if (playerTalk != null)
             {
-                playerTalk.FlipCanTalkTo(true);
-                playerTalk.speakingTo = this;
+                if (!playerTalk.canITalk)
+                    playerTalk.FlipCanTalkTo(true);
+
+                if (playerTalk.speakingTo == null)
+                    playerTalk.speakingTo = this;
             }
 
-            FlipTextBoxOnOff(true);
+            if (!playerTalk.isTalking)
+                FlipTextBoxOnOff(true);
         }
     }
 

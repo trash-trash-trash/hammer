@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc9147d74cefd7d46b287a41d417f8ea, type: 3}
+  m_Name: Quest01InProgress
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
+  speaker: {fileID: 11400000, guid: 6e18524104a12ca46ae0bacb10c0a5bd, type: 2}
+  dialogueLines:
+  - dialogue: Did you kill those boar yet?
+    isPlayer: 0
+    quest: {fileID: 11400000, guid: e148cbea905cc84448530b6ac9cae266, type: 2}
+    acceptQuest: 0
+    completeQuest: 0

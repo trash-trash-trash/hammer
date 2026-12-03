@@ -13,6 +13,10 @@ public class PlayerInputs : MonoBehaviour
 
     public event Action<bool> AnnounceE;
 
+    public event Action<bool> AnnounceEscape;
+
+    public event Action<bool> AnnounceShift;
+
     private void Awake()
     {
         inputActions = new InputSystem_Actions();
@@ -26,21 +30,42 @@ public class PlayerInputs : MonoBehaviour
         inputActions.Player.E.performed += PressE;
         inputActions.Player.E.canceled += PressE;
 
+        inputActions.Player.Escape.performed += PressEscape;
+        inputActions.Player.Escape.canceled += PressEscape;
+
+        inputActions.Player.Shift.performed += PressShift;
+        inputActions.Player.Shift.canceled += PressShift;
+
         inputActions.Player.Enable();
     }
 
-    private void PressE(InputAction.CallbackContext input)
+    private void PressShift(InputAction.CallbackContext input)
     {
-        if(input.performed)
-            AnnounceE?.Invoke(true);
+        if (input.performed)
+            AnnounceShift?.Invoke(true);
         else if (input.canceled)
-            AnnounceE?.Invoke(false);
+            AnnounceShift?.Invoke(false);
     }
-
 
     private void Update()
     {
         moveInput = inputActions.Player.Move.ReadValue<Vector2>();
+    }
+
+    private void PressEscape(InputAction.CallbackContext input)
+    {
+        if (input.performed)
+            AnnounceEscape?.Invoke(true);
+        else if (input.canceled)
+            AnnounceEscape?.Invoke(false);
+    }
+
+    private void PressE(InputAction.CallbackContext input)
+    {
+        if (input.performed)
+            AnnounceE?.Invoke(true);
+        else if (input.canceled)
+            AnnounceE?.Invoke(false);
     }
 
     private void LeftClick(InputAction.CallbackContext input)
@@ -69,5 +94,7 @@ public class PlayerInputs : MonoBehaviour
         inputActions.Player.RightClick.canceled -= RightClick;
         inputActions.Player.E.performed -= PressE;
         inputActions.Player.E.canceled -= PressE;
+        inputActions.Player.Escape.performed -= PressEscape;
+        inputActions.Player.Escape.canceled -= PressEscape;
     }
 }

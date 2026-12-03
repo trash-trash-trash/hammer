@@ -1,4 +1,3 @@
-
 using System;
 using UnityEngine;
 using TMPro;
@@ -18,7 +17,7 @@ public class DialogueManager : MonoBehaviour
 
     public List<DialogueLine> dialogueLines = new List<DialogueLine>();
 
-    public GameObject currentSpeaker;
+    public DialogueSO currentDialogueSO;
 
     private int currentLine;
     private Coroutine typingCoroutine;
@@ -33,9 +32,10 @@ public class DialogueManager : MonoBehaviour
         dialogueBox.SetActive(false);
     }
 
-    public void StartConversation(List<DialogueLine> newDialogue)
+    public void StartConversation(DialogueSO newDialogue)
     {
-        dialogueLines = new List<DialogueLine>(newDialogue);
+        currentDialogueSO = newDialogue;
+        dialogueLines = new List<DialogueLine>(newDialogue.dialogueLines);
         currentLine = 0;
 
         dialogueBox.SetActive(true);
@@ -68,23 +68,37 @@ public class DialogueManager : MonoBehaviour
 
         DialogueLine line = dialogueLines[currentLine];
         currentLine++;
-        
 
-        currentDialogue = line.dialogue;
-
-        if(line.isPlayer)
+        //quests
+        //redo
+        if (line.quest != null)
         {
-            speakerName01Text.text = line.speakerName;
+            if (line.acceptQuest)
+            {
+                QuestTracker.Instance.AcceptQuest(line.quest);
+            }
+
+            if (line.completeQuest)
+            {
+                QuestTracker.Instance.CompleteQuest(line.quest);
+            }
+        }
+
+        currentDialogue = line.dialogue.Replace(
+            "playerName",
+            PlayerData.Instance.playerName
+        );
+
+        if (line.isPlayer)
+        {
+            speakerName01Text.text = PlayerData.Instance.playerName;
             speakerName02Text.text = "";
         }
         else
         {
             speakerName01Text.text = "";
-            speakerName02Text.text = line.speakerName;
+            speakerName02Text.text = currentDialogueSO.speaker.speakerName;
         }
-        
-        
-        currentSpeaker = line.speaker;
 
         typingCoroutine = StartCoroutine(TypeDialogue());
     }
@@ -120,7 +134,7 @@ public class DialogueManager : MonoBehaviour
         dialogueText.text = "";
 
         dialogueBox.SetActive(false);
-        
+
         AnnounceDialogueDone?.Invoke();
     }
 }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -16,11 +17,15 @@ public class HammerAttack : MonoBehaviour
     public int attackDamage = 0;
 
     public List<GameObject> hitObjects = new List<GameObject>();
+
+    public event Action AnnounceHammerHit;
     
     public void Attack()
     {
         Vector3 attackPosition = attackPoint.position;
         StartCoroutine(AttackRoutine(attackPosition));
+        
+        AnnounceHammerHit?.Invoke();
     }
 
     private IEnumerator AttackRoutine(Vector3 attackPosition)
@@ -60,7 +65,7 @@ public class HammerAttack : MonoBehaviour
                     ForceMode.Impulse
                 );
             }
-
+            
             timer += Time.deltaTime;
             yield return null;
         }

@@ -42,7 +42,6 @@ public class PlayerTalk : MonoBehaviour
             speakingTo.StartTalking();
             isTalking = true;
             playerBrain.ChangeState(PlayerStates.Talk);
-            dialogueManager.StartConversation(speakingTo.dialogue);
             dialogueManager.AnnounceDialogueDone += StopTalking;
         }
     }
