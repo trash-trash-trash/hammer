@@ -5,46 +5,75 @@ public class HammerSwing : MonoBehaviour
 {
     public Transform hammerTransform;
 
-    public float pullBackAngle = -60f;
-    public float slamAngle = 90f;
+
     public float pullBackDuration = 0.3f;
     public float slamDuration = 0.1f;
     public float returnDuration = 0.2f;
 
-    private float idleAngle;
+    public float swingCooldown = 1.5f;
+
+    private Vector3 startEulerAngles = Vector3.zero;
+    private Vector3 idleAngle = new Vector3(100f, 90f, 0f);
+    private Vector3 pullbackAngle = new Vector3(0f, 0f, -60f);
+    private Vector3 slamAngle = new Vector3(0f, 0f, 90f);
+
     private Coroutine rotationCoroutine;
+
+    public bool rotating = false;
+
+    public bool IsHammerRotating()
+    {
+        return rotating;
+    }
 
     private void Awake()
     {
-        idleAngle = hammerTransform.localEulerAngles.z;
+        hammerTransform.localRotation = Quaternion.Euler(
+            startEulerAngles + idleAngle
+        );
     }
 
     public void PullBack()
     {
-        RotateToAngle(idleAngle + pullBackAngle, pullBackDuration);
+        RotateToAngle(pullbackAngle,
+            pullBackDuration
+        );
     }
 
     public void SlamDown()
     {
-        RotateToAngle(idleAngle + slamAngle, slamDuration);
+        RotateToAngle(slamAngle,
+            slamDuration
+        );
     }
 
     public void ReturnToIdle()
     {
-        RotateToAngle(idleAngle, returnDuration);
+        RotateToAngle(idleAngle,
+            returnDuration
+        );
     }
 
-    private void RotateToAngle(float targetAngle, float duration)
+    public void CoolDown()
+    {
+        RotateToAngle(startEulerAngles, swingCooldown);
+    }
+
+    private void RotateToAngle(Vector3 targetAngle, float duration)
     {
         if (rotationCoroutine != null)
             StopCoroutine(rotationCoroutine);
 
-        rotationCoroutine = StartCoroutine(RotateRoutine(targetAngle, duration));
+        rotationCoroutine = StartCoroutine(
+            RotateRoutine(targetAngle, duration)
+        );
     }
 
-    private IEnumerator RotateRoutine(float targetAngle, float duration)
+    private IEnumerator RotateRoutine(Vector3 targetAngle, float duration)
     {
-        float startAngle = hammerTransform.localEulerAngles.z;
+        rotating = true;
+
+        Vector3 startAngle = hammerTransform.localEulerAngles;
         float elapsed = 0f;
 
         while (elapsed < duration)
@@ -52,14 +81,21 @@ public class HammerSwing : MonoBehaviour
             elapsed += Time.deltaTime;
 
             float t = Mathf.Clamp01(elapsed / duration);
-            float angle = Mathf.LerpAngle(startAngle, targetAngle, t);
 
-            hammerTransform.localRotation = Quaternion.Euler(0f, 0f, angle);
+            Vector3 angle = new Vector3(
+                Mathf.LerpAngle(startAngle.x, targetAngle.x, t),
+                Mathf.LerpAngle(startAngle.y, targetAngle.y, t),
+                Mathf.LerpAngle(startAngle.z, targetAngle.z, t)
+            );
+
+            hammerTransform.localRotation = Quaternion.Euler(angle);
 
             yield return null;
         }
 
-        hammerTransform.localRotation = Quaternion.Euler(0f, 0f, targetAngle);
+        hammerTransform.localRotation = Quaternion.Euler(targetAngle);
+
+        rotating = false;
         rotationCoroutine = null;
     }
 }

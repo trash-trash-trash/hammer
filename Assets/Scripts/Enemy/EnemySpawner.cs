@@ -92,13 +92,13 @@ public class EnemySpawner : MonoBehaviour
 
         enemy.transform.parent = transform;
         
-        GameObject hammer = Instantiate(hammerObjPrefab);
-        HammerBrain hammerBrain = hammer.GetComponent<HammerBrain>();
-        hammerBrain.playerTransform = enemy.transform;
-        
-        //equip hammer to enemy
-        EnemyBrain enemyBrain = enemy.GetComponent<EnemyBrain>();
-        enemyBrain.hammerBrain = hammerBrain;
+        // GameObject hammer = Instantiate(hammerObjPrefab);
+        // HammerBrain hammerBrain = hammer.GetComponent<HammerBrain>();
+        // hammerBrain.playerTransform = enemy.transform;
+        //
+        // //equip hammer to enemy
+        // EnemyBrain enemyBrain = enemy.GetComponent<EnemyBrain>();
+        // enemyBrain.hammerBrain = hammerBrain;
         
         spawnedEnemies.Add(enemy);
     }

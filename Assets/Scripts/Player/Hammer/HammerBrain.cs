@@ -7,6 +7,7 @@ public enum HammerState
 {
     Idle,
     PullBack,
+    Charge,
     Swing,
     Cooldown
 }
@@ -15,14 +16,11 @@ public class HammerBrain : MonoBehaviour
 {
     public HammerAttack attack;
     
-    [Header("Hammer Stats")] 
-    public float attackTime = .5f;
-    public float attackCooldown = 1.5f;
-    
     public HammerState hammerState = HammerState.Idle;
 
     public GameObject idleObj;
     public GameObject pullBackObj;
+    public GameObject chargeObj;
     public GameObject swingObj;
     public GameObject cooldownObj;
 
@@ -36,10 +34,15 @@ public class HammerBrain : MonoBehaviour
     
     public Rigidbody rb;
 
+    public bool nextAttackQueued = false;
+
+    public event Action<HammerState> AnnounceHammerState;
+
     void Awake()
     {
         hammerStatesDict.Add(HammerState.Idle, idleObj);
         hammerStatesDict.Add(HammerState.PullBack, pullBackObj);
+        hammerStatesDict.Add(HammerState.Charge, chargeObj);
         hammerStatesDict.Add(HammerState.Swing, swingObj);
         hammerStatesDict.Add(HammerState.Cooldown, cooldownObj);
         
@@ -59,12 +62,32 @@ public class HammerBrain : MonoBehaviour
     {
         if(hammerState == HammerState.Idle)
             ChangeState(HammerState.PullBack);
+        
+        else if (hammerState == HammerState.Cooldown)
+            nextAttackQueued = true;
     }
 
     public void ReleaseAttack()
     {
-        if(hammerState == HammerState.PullBack)
-            ChangeState(HammerState.Swing);
+        switch (hammerState)
+        {
+            case HammerState.Idle:
+                break;
+            
+            case HammerState.PullBack:
+                ChangeState(HammerState.Idle);
+                break;
+            
+            case  HammerState.Charge:
+                ChangeState(HammerState.Swing);
+                break;
+            case HammerState.Swing:
+                break;
+            
+            case HammerState.Cooldown:
+                nextAttackQueued = false;
+                break;
+        }
     }
 
     public void ChangeState(HammerState newState)
@@ -79,5 +102,7 @@ public class HammerBrain : MonoBehaviour
 
         prevStateObj = stateObj;
         hammerState = newState;
+        
+        AnnounceHammerState?.Invoke(newState);
     }
 }

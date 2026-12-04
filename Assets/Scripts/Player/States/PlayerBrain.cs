@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -39,6 +40,25 @@ public class PlayerBrain : MonoBehaviour
         playerStatesDict.Add(PlayerStates.Menu, menuObj);
 
         ChangeState(PlayerStates.Idle);
+
+        playerAttack.hammerBrain.AnnounceHammerState += StopPlayerMovementDuringHammerAttack;
+    }
+
+    private void StopPlayerMovementDuringHammerAttack(HammerState hammerState)
+    {
+        if (hammerState == HammerState.Swing)
+        {
+            playerMovement.FlipCanMove(false);
+            StartCoroutine(CooldownTilPlayerCanMoveAgain());
+        }
+    }
+
+    IEnumerator CooldownTilPlayerCanMoveAgain()
+    {
+        yield return new WaitForSeconds(playerAttack.hammerBrain.hammerSwing.slamDuration);
+        yield return new WaitForSeconds(playerAttack.hammerBrain.hammerSwing.swingCooldown/2);
+        
+        playerMovement.FlipCanMove(true);
     }
 
     public void ChangeState(PlayerStates newState)
@@ -52,5 +72,10 @@ public class PlayerBrain : MonoBehaviour
             prevObj = obj;
             currentState = newState;
         }
+    }
+
+    void OnDestroy()
+    {
+        playerAttack.hammerBrain.AnnounceHammerState -= StopPlayerMovementDuringHammerAttack;
     }
 }

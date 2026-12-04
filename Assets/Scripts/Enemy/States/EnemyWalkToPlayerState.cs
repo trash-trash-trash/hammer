@@ -24,7 +24,7 @@ public class EnemyWalkToPlayerState : EnemyStateBase
 
         if (distance <= stoppingDistance)
         {
-            enemyBrain.ChangeState(EnemyState.SwingHammer);
+            enemyBrain.ChangeState(EnemyState.Idle);
             return;
         }
 

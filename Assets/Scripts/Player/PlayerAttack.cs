@@ -15,10 +15,10 @@ public class PlayerAttack : MonoBehaviour
 
     void Awake()
     {
-        playerInputs.AnnounceRightClick += HandleRightClick;
+        playerInputs.AnnounceSpace += HandleSpace;
     }
 
-    private void HandleRightClick(bool input)
+    private void HandleSpace(bool input)
     {
         if (!canAttack)
             return;
@@ -31,6 +31,6 @@ public class PlayerAttack : MonoBehaviour
 
     void OnDestroy()
     {
-        playerInputs.AnnounceRightClick -= HandleRightClick;
+        playerInputs.AnnounceSpace -= HandleSpace;
     }
 }

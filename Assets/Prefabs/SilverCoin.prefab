@@ -161,7 +161,7 @@ GameObject:
   - component: {fileID: 1921687935616347942}
   - component: {fileID: 1596515416950250094}
   m_Layer: 9
-  m_Name: Coin
+  m_Name: SilverCoin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -341,7 +341,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: 4ca173a91830e1344859a1ca6b8af834, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 89a2f2adbe7bfd64a8d196890fd9245e, type: 2}
+      objectReference: {fileID: 2100000, guid: ba15806c7f5b68d4b8aa8cc827c7bfd8, type: 2}
     - target: {fileID: 919132149155446097, guid: 4ca173a91830e1344859a1ca6b8af834, type: 3}
       propertyPath: m_Name
       value: coin
