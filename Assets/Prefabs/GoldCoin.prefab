@@ -160,6 +160,7 @@ GameObject:
   - component: {fileID: 4386654208695911582}
   - component: {fileID: 1921687935616347942}
   - component: {fileID: 1596515416950250094}
+  - component: {fileID: 2037178234246886097}
   m_Layer: 9
   m_Name: GoldCoin
   m_TagString: Untagged
@@ -278,6 +279,18 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 1048576
   isGrounded: 0
+--- !u!114 &2037178234246886097
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4404216917148288827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3a8d1d621cb1c24ca8f9f33c1945a98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoinBrain
 --- !u!1001 &7595081082233986364
 PrefabInstance:
   m_ObjectHideFlags: 0

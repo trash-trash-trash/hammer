@@ -11,9 +11,9 @@ public class CoinImpact : MonoBehaviour
     public LayerMask layerToIgnore;
 
     public bool impacted = false;
-    
+
     public event Action AnnounceOnImpact;
-    
+
     void Start()
     {
         Physics.IgnoreLayerCollision(7, 9);
@@ -28,7 +28,7 @@ public class CoinImpact : MonoBehaviour
             return;
 
         impacted = true;
-        
+
         Vector3 impactPosition = collision.GetContact(0).point;
 
         StartCoroutine(ImpactSphere(impactPosition));
@@ -48,13 +48,14 @@ public class CoinImpact : MonoBehaviour
 
             if (hearer != null)
             {
-                hearer.HeardNoise(position);
+                hearer.HeardNoise(gameObject, position);
             }
+
             Debug.Log("Impact sphere hit: " + hit.name);
         }
-        
+
         AnnounceOnImpact?.Invoke();
-        
+
         yield return new WaitForSeconds(sphereDuration);
     }
 }

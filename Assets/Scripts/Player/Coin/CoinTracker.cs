@@ -32,6 +32,9 @@ public class CoinTracker : MonoBehaviour
             
             if (coin == null || !coin.canCollect || !CanAddCoin(1))
                 continue;
+            
+            CoinBrain coinBrain = hit.gameObject.GetComponentInParent<CoinBrain>();
+            coinBrain.Collect();
 
             AddCoin(1);
             Destroy(hit.gameObject);

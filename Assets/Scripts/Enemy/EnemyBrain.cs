@@ -64,11 +64,11 @@ public class EnemyBrain : MonoBehaviour, IHear
         }
     }
 
-    public void HeardNoise(Vector3 soundPosition)
+    public void HeardNoise(GameObject sourceObject, Vector3 soundPosition)
     {
         if (!health.isAlive)
             return;
-        
+
         soundDestination = soundPosition;
         ChangeState(EnemyState.DrawnToCoin);
     }

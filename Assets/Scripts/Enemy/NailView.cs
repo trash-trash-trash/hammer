@@ -10,25 +10,25 @@ public class NailView : MonoBehaviour
    
    public MeshRenderer meshRenderer;
 
-   void Start()
-   {
-      health.AnnounceIsAlive += Ded;
-   }
-
-   private void Ded(bool obj)
-   {
-      if (!obj)
-      {
-         meshRenderer.material = deathMaterial;
-      }
-      else
-      {
-         meshRenderer.material = normalMaterial;
-      }
-   }
-
-   void OnDestroy()
-   {
-      health.AnnounceIsAlive -= Ded;
-   }
+   // void Start()
+   // {
+   //    health.AnnounceIsAlive += Ded;
+   // }
+   //
+   // private void Ded(bool obj)
+   // {
+   //    if (!obj)
+   //    {
+   //       meshRenderer.material = deathMaterial;
+   //    }
+   //    else
+   //    {
+   //       meshRenderer.material = normalMaterial;
+   //    }
+   // }
+   //
+   // void OnDestroy()
+   // {
+   //    health.AnnounceIsAlive -= Ded;
+   // }
 }
