@@ -6,10 +6,15 @@ using UnityEngine.UI;
 public class CoinTrackerView : MonoBehaviour
 {
     public CoinTracker coinTracker;
-
-    public TMP_Text coinText;
-
+    
+    //gold coin currency
     public Image coinImage;
+    public TMP_Text coinText;
+    
+    //silver coin ability
+    public Image silverCoinImage;
+    public TMP_Text silverCoinText;
+    
     public float pulseScale = 1.3f;
     public float pulseDuration = 0.2f;
 
@@ -18,12 +23,19 @@ public class CoinTrackerView : MonoBehaviour
     void Awake()
     {
         originalScale = coinImage.transform.localScale;
-        coinTracker.AnnounceCoinCount += SetCoinText;
+        coinTracker.AnnounceGoldCoinCount += SetCoinText;
+        coinTracker.AnnounceSilverCoinCount += SetCoinAbilityText;
     }
 
-    private void SetCoinText(int coinAmmount)
+    private void SetCoinAbilityText(int amount)
     {
-        coinText.text = "x" + coinAmmount.ToString("D2");
+        silverCoinText.text = "x" + amount.ToString("D2");
+        Pulse();
+    }
+
+    private void SetCoinText(int amount)
+    {
+        coinText.text = "x" + amount.ToString("D2");
         Pulse();
     }
 
@@ -40,5 +52,6 @@ public class CoinTrackerView : MonoBehaviour
     void OnDestroy()
     {
         coinTracker.AnnounceCoinCount -= SetCoinText;
+        coinTracker.AnnounceSilverCoinCount -= SetCoinAbilityText;
     }
 }

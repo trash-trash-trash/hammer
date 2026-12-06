@@ -5,5 +5,7 @@ public enum NailScenario
     Alive = 2,
     InRangeToAttack = 3,
     RangeAttackUser = 4,
-    PlayerDead = 5
+    PlayerDead = 5,
+    Confused = 6,
+    Happy = 7
 }

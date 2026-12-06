@@ -10,8 +10,9 @@ public class CoinImpact : MonoBehaviour
     public LayerMask hitLayers = ~0;
     public LayerMask layerToIgnore;
 
-    public bool impacted = false;
+    public bool lookingToImpact = false;
 
+    public event Action AnnounceFlipped;
     public event Action AnnounceOnImpact;
 
     void Start()
@@ -20,14 +21,23 @@ public class CoinImpact : MonoBehaviour
         Physics.IgnoreLayerCollision(9, 9);
     }
 
+    public void FlipLookingToImpact(bool input)
+    {
+        lookingToImpact = input;
+        
+        if (input)
+            AnnounceFlipped?.Invoke();
+    }
+
     private void OnCollisionEnter(Collision collision)
     {
-        float impactForce = collision.relativeVelocity.magnitude;
-
-        if (impactForce < impactThreshold || impacted)
+        if (!lookingToImpact)
             return;
 
-        impacted = true;
+        float impactForce = collision.relativeVelocity.magnitude;
+
+        if (impactForce < impactThreshold )
+            return;
 
         Vector3 impactPosition = collision.GetContact(0).point;
 

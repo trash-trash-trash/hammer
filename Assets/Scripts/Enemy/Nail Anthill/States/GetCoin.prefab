@@ -44,3 +44,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b27c629c3ad62104aa1195661611883e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NailGetCoinState
+  brain: {fileID: 0}
+  minDist: 1.5
+  distFromCoin: 0
+  celebrateTime: 3
+  confusionTime: 3

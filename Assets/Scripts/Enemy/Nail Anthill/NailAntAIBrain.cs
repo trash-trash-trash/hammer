@@ -1,6 +1,8 @@
+using System;
 using Anthill.AI;
 using UnityEngine;
 using UnityEngine.AI;
+using Random = UnityEngine.Random;
 
 public class NailAntAIBrain : MonoBehaviour, ISense
 {
@@ -18,15 +20,33 @@ public class NailAntAIBrain : MonoBehaviour, ISense
     public bool inRangeToAttack = false;
     public bool rangeAttackUser = false;
     public bool playerDead = false;
+    public bool happy = false;
+    public bool confused = false;
 
+    public CoinInventory coinInventory;
     public CoinMemory coinMemory;
+    public CoinToss coinToss;
     public Health heath;
     public NavMeshAgent navMeshAgent;
+    public Rigidbody rb;
+
+    [SerializeField] private Vector2Int randomCoinAmount = new Vector2Int(0, 3);
+    
+    public event Action<Reaction> AnnounceReactionImage;
+    
+    public int GetRandomCoinAmount()
+    {
+        //add one to make it inclusive
+        return Random.Range(randomCoinAmount.x, randomCoinAmount.y + 1);
+    }
     
     void Start()
     {
         heath.AnnounceIsAlive += SetIsAlive;
         coinMemory.AnnounceMemoryNoMemory += SetAwareOfCoin;
+        
+        int coinAmount  = GetRandomCoinAmount();
+        coinInventory.SpawnAndAddCoin(coinAmount, CoinType.Gold);
     }
 
     public void CollectConditions(AntAIAgent aAgent, AntAICondition aWorldState)
@@ -36,6 +56,8 @@ public class NailAntAIBrain : MonoBehaviour, ISense
         aWorldState.Set(NailScenario.Alive, isAlive);
         aWorldState.Set(NailScenario.InRangeToAttack, inRangeToAttack);
         aWorldState.Set(NailScenario.RangeAttackUser, rangeAttackUser);
+        aWorldState.Set(NailScenario.Confused, confused);
+        aWorldState.Set(NailScenario.Happy, happy);
         aWorldState.Set(NailScenario.PlayerDead, playerDead);
     }
 
@@ -50,6 +72,11 @@ public class NailAntAIBrain : MonoBehaviour, ISense
     private void SetIsAlive(bool currentLifeStatus)
     {
         isAlive = currentLifeStatus;
+    }
+
+    public void TriggerReaction(Reaction reaction)
+    {
+        AnnounceReactionImage?.Invoke(reaction);
     }
 
     void OnDestroy()

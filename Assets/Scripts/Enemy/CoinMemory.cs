@@ -71,6 +71,21 @@ public class CoinMemory : MonoBehaviour, IHear
         AnnounceMemoryNoMemory?.Invoke(true);
     }
 
+    public SoundMemory SortMemoriesByDistance()
+    {
+        if (soundMemories.Count == 0)
+            return null;
+
+        soundMemories.Sort((a, b) =>
+            (a.coinBrain.transform.position - transform.position).sqrMagnitude
+            .CompareTo(
+                (b.coinBrain.transform.position - transform.position).sqrMagnitude
+            )
+        );
+
+        return soundMemories[0];
+    }
+
     private void StartCountdown(SoundMemory memory)
     {
         Coroutine countdown = StartCoroutine(CountdownToRemoveMemory(memory));

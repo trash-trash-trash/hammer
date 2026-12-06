@@ -1,63 +1,87 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
-public class CoinTracker : MonoBehaviour
+public class CoinTracker : CoinInventory
 {
-    public int currentNumberOfCoins;
+    [SerializeField] private float coinDetectionRadius = 2f;
+    [SerializeField] private LayerMask coinLayer;
+    [SerializeField] private GameObject playerPhysicalBody;
 
-    public int maxCoins = 99;
+    public List<CoinBrain> goldCoins = new List<CoinBrain>();
+    public List<CoinBrain> silverCoins = new List<CoinBrain>();
 
-    public float coinDetectionRadius = 5f;
+    public bool canPickUpCoins = true;
 
-    public LayerMask coinLayer;
+    public bool testing = true;
 
-    public GameObject playerPhysicalBody;
-
-    public event Action<int> AnnounceCoinCount;
+    public event Action<int> AnnounceGoldCoinCount;
+    public event Action<int> AnnounceSilverCoinCount;
 
     void Start()
     {
-        AddCoin(99);
-    }
-
-    void Update()
-    {
-        Collider[] hits = Physics.OverlapSphere(playerPhysicalBody.transform.position, coinDetectionRadius, coinLayer);
-
-        foreach (Collider hit in hits)
+        if (testing)
         {
-            CoinTimer coin = hit.gameObject.GetComponentInParent<CoinTimer>();
-            
-            Debug.Log(hit.gameObject.name);
-            
-            if (coin == null || !coin.canCollect || !CanAddCoin(1))
-                continue;
-            
-            CoinBrain coinBrain = hit.gameObject.GetComponentInParent<CoinBrain>();
-            coinBrain.Collect();
-
-            AddCoin(1);
-            Destroy(hit.gameObject);
+            SpawnAndAddCoin(10, CoinType.Gold);
+            SpawnAndAddCoin(10, CoinType.Silver);
         }
     }
 
-    //cant pick up coins if at max
-    public bool CanAddCoin(int amount)
+    public void FlipCanPickUpCoins(bool input)
     {
-        return currentNumberOfCoins + amount <= maxCoins;
+        canPickUpCoins = input;
     }
 
-    public void AddCoin(int amount)
+    public override void AddCoin(CoinBrain coin)
     {
-        currentNumberOfCoins += amount;
-        currentNumberOfCoins = Mathf.Clamp(currentNumberOfCoins, 0, maxCoins);
-        AnnounceCoinCount?.Invoke(currentNumberOfCoins);
+        if (coinsCollected.Contains(coin))
+            return;
+
+        if (coin.coinType == CoinType.Gold)
+            goldCoins.Add(coin);
+        else
+            silverCoins.Add(coin);
+
+        base.AddCoin(coin);
+        AnnounceGoldCoinCount?.Invoke(goldCoins.Count);
+        AnnounceSilverCoinCount?.Invoke(silverCoins.Count);
+
+        coin.transform.parent = playerPhysicalBody.transform;
     }
 
-    public void UseCoin()
+    public virtual void UseCoin(CoinBrain usedCoin)
     {
-        currentNumberOfCoins--;
-        currentNumberOfCoins = Mathf.Clamp(currentNumberOfCoins, 0, maxCoins);
-        AnnounceCoinCount?.Invoke(currentNumberOfCoins);
+        base.UseCoin(usedCoin);
+
+        if (goldCoins.Contains(usedCoin))
+            goldCoins.Remove(usedCoin);
+        else if (silverCoins.Contains(usedCoin))
+            silverCoins.Remove(usedCoin);
+    }
+
+    private void Update()
+    {
+        if (!canPickUpCoins)
+            return;
+
+        Collider[] hits = Physics.OverlapSphere(
+            playerPhysicalBody.transform.position,
+            coinDetectionRadius,
+            coinLayer
+        );
+
+        foreach (Collider hit in hits)
+        {
+            CoinTimer coinTimer = hit.GetComponentInParent<CoinTimer>();
+            CoinBrain coinBrain = hit.GetComponentInParent<CoinBrain>();
+
+            if (coinTimer == null || coinBrain == null)
+                continue;
+
+            if (!coinTimer.canCollect || !CanAddCoin(1))
+                continue;
+
+            coinBrain.Collect(this);
+        }
     }
 }

@@ -1,15 +1,28 @@
+using System.Collections;
 using Anthill.AI;
 using UnityEngine;
 
 public class NailDeathState : NailAntAIStateBase
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public float timeBetweenCoins = 0.1f;
+
+    public override void Enter()
     {
+        base.Enter();
+        brain.navMeshAgent.enabled = false;
+        Debug.Log("Nail Death State");
+        brain.TriggerReaction(Reaction.None);
+
+        if (brain.coinInventory.coinsCollected.Count > 0)
+            StartCoroutine(TossCoinsCoro());
     }
 
-    // Update is called once per frame
-    void Update()
+    IEnumerator TossCoinsCoro()
     {
+        foreach (CoinBrain coin in brain.coinInventory.coinsCollected)
+        {
+            brain.coinToss.TossRandom(coin);
+            yield return new WaitForSeconds(timeBetweenCoins);
+        }
     }
 }

@@ -7,9 +7,13 @@ public class CoinTimer : MonoBehaviour
 
     public bool canCollect = false;
 
-    public void OnEnable()
+    public void FlipCanCollect(bool input)
     {
-        canCollect = false;
+        canCollect = input;
+    }
+
+    public void StartTimer()
+    {
         StartCoroutine(Countdown());
     }
 
@@ -17,6 +21,6 @@ public class CoinTimer : MonoBehaviour
     {
         yield return new WaitForSeconds(timeTilAllowedToBeCollected);
         
-        canCollect = true;
+        FlipCanCollect(true);
     }
 }

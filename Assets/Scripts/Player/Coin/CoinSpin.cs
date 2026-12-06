@@ -9,7 +9,7 @@ public class CoinSpin : MonoBehaviour
 
     public float waitTime = 0.05f;
 
-    private void OnEnable()
+    public void StartSpin()
     {
         StartCoroutine(WaitThenSpin());
     }

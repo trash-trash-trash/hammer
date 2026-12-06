@@ -111,6 +111,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2138603555115267085}
+  - {fileID: 5465539378973663745}
   m_Father: {fileID: 4248256815533172987}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &7247877022641371470
@@ -348,11 +349,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCoinToss
   coinTracker: {fileID: 5774234262547993507}
   playerInputs: {fileID: 6994053474641353022}
-  coinOriginTransform: {fileID: 7244824218688079551}
-  coinPrefab: {fileID: 4404216917148288827, guid: bb211f428fe30d544aa77e2cf49d9956, type: 3}
+  coinOriginTransform: {fileID: 5465539378973663745}
+  coinPrefab: {fileID: 4404216917148288827, guid: 293547622f43f234d83f594226865685, type: 3}
   tossVertPower: 5
   tossHorizPower: 5
-  verticalOffset: 0
+  verticalOffset: 1
   tossDirection: {x: 0, y: 0}
   lastHeldDirection: {x: 0, y: 0}
   canToss: 1
@@ -383,13 +384,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9530575aa704c704bb7618d0c0e4206c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoinTracker
-  currentNumberOfCoins: 0
   maxCoins: 99
+  coinsCollected: []
+  coinPrefab: {fileID: 4404216917148288827, guid: bb211f428fe30d544aa77e2cf49d9956, type: 3}
   coinDetectionRadius: 5
   coinLayer:
     serializedVersion: 2
     m_Bits: 0
-  playerPhysicalBody: {fileID: 0}
+  playerPhysicalBody: {fileID: 3590876214340737654}
+  goldCoins: []
+  silverCoins: []
+  canPickUpCoins: 1
+  testing: 1
 --- !u!114 &640932072334915085
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -453,6 +459,37 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerTalkState
   playerBrain: {fileID: 0}
+--- !u!1 &5517073102635913921
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5465539378973663745}
+  m_Layer: 7
+  m_Name: CoinTossOrigin
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5465539378973663745
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5517073102635913921}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 2.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7244824218688079551}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6406984837241999742
 GameObject:
   m_ObjectHideFlags: 0
@@ -499,8 +536,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoinTrackerView
   coinTracker: {fileID: 5774234262547993507}
-  coinText: {fileID: 0}
   coinImage: {fileID: 0}
+  coinText: {fileID: 0}
+  silverCoinImage: {fileID: 0}
+  silverCoinText: {fileID: 0}
   pulseScale: 1.3
   pulseDuration: 0.2
 --- !u!114 &5387173350621275628

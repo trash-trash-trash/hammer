@@ -146,6 +146,55 @@ MonoBehaviour:
   coinHitGroundSound: {fileID: 8300000, guid: af7cb2abc4fc0db438049a7b0959d231, type: 3}
   coinFlipSound: {fileID: 8300000, guid: bc799252626778c4aa0870d2eb5f5951, type: 3}
   audioSource: {fileID: 4769985974701980001}
+--- !u!1 &4024492397987897964
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 495187949167019743}
+  - component: {fileID: 3795505709475288839}
+  m_Layer: 9
+  m_Name: View
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &495187949167019743
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4024492397987897964}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7993220275093502679}
+  m_Father: {fileID: 3079147809744724522}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3795505709475288839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4024492397987897964}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03716505c1e13c2419ee1c3eab083316, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoinView
+  coinBrain: {fileID: 2037178234246886097}
+  meshRenderer: {fileID: 9126179199663079864}
+  goldMaterial: {fileID: 2100000, guid: 89a2f2adbe7bfd64a8d196890fd9245e, type: 2}
+  silverMaterial: {fileID: 2100000, guid: ba15806c7f5b68d4b8aa8cc827c7bfd8, type: 2}
 --- !u!1 &4404216917148288827
 GameObject:
   m_ObjectHideFlags: 0
@@ -155,13 +204,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3079147809744724522}
+  - component: {fileID: 2037178234246886097}
   - component: {fileID: 6089442745593549074}
   - component: {fileID: 2035975489019901624}
-  - component: {fileID: 4386654208695911582}
   - component: {fileID: 1921687935616347942}
+  - component: {fileID: 4386654208695911582}
   - component: {fileID: 1596515416950250094}
   m_Layer: 9
-  m_Name: SilverCoin
+  m_Name: Coin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -180,10 +230,27 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 7993220275093502679}
   - {fileID: 8552331164726085175}
+  - {fileID: 495187949167019743}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2037178234246886097
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4404216917148288827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3a8d1d621cb1c24ca8f9f33c1945a98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoinBrain
+  coinType: 0
+  rb: {fileID: 6089442745593549074}
+  coinImpact: {fileID: 2035975489019901624}
+  coinSpin: {fileID: 1921687935616347942}
+  coinTimer: {fileID: 4386654208695911582}
 --- !u!54 &6089442745593549074
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -193,7 +260,7 @@ Rigidbody:
   m_GameObject: {fileID: 4404216917148288827}
   serializedVersion: 5
   m_Mass: 2
-  m_LinearDamping: 0
+  m_LinearDamping: 0.1
   m_AngularDamping: 0
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -208,7 +275,7 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
 --- !u!114 &2035975489019901624
@@ -223,7 +290,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2e2d0572a5b4bf44be6c7d1816d0d75, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoinImpact
-  impactThreshold: 5
+  impactThreshold: 0.7
   sphereRadius: 500
   sphereDuration: 0.7
   hitLayers:
@@ -232,21 +299,8 @@ MonoBehaviour:
   layerToIgnore:
     serializedVersion: 2
     m_Bits: 128
+  lookingToImpact: 0
   impacted: 0
---- !u!114 &4386654208695911582
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4404216917148288827}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ccff84329724b644292e9f1580a791a4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CoinTimer
-  timeTilAllowedToBeCollected: 2
-  canCollect: 0
 --- !u!114 &1921687935616347942
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -262,6 +316,20 @@ MonoBehaviour:
   spinPower: 1
   rb: {fileID: 6089442745593549074}
   waitTime: 0.01
+--- !u!114 &4386654208695911582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4404216917148288827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccff84329724b644292e9f1580a791a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoinTimer
+  timeTilAllowedToBeCollected: 2
+  canCollect: 0
 --- !u!114 &1596515416950250094
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -278,13 +346,16 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 1048576
   isGrounded: 0
+  rb: {fileID: 6089442745593549074}
+  gravityMultiplier: 5
+  gravityRampSpeed: 2
 --- !u!1001 &7595081082233986364
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 3079147809744724522}
+    m_TransformParent: {fileID: 495187949167019743}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 4ca173a91830e1344859a1ca6b8af834, type: 3}
       propertyPath: m_LocalScale.x
@@ -320,11 +391,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4ca173a91830e1344859a1ca6b8af834, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4ca173a91830e1344859a1ca6b8af834, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4ca173a91830e1344859a1ca6b8af834, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -341,7 +412,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: 4ca173a91830e1344859a1ca6b8af834, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: ba15806c7f5b68d4b8aa8cc827c7bfd8, type: 2}
+      objectReference: {fileID: 2100000, guid: 89a2f2adbe7bfd64a8d196890fd9245e, type: 2}
     - target: {fileID: 919132149155446097, guid: 4ca173a91830e1344859a1ca6b8af834, type: 3}
       propertyPath: m_Name
       value: coin
@@ -366,5 +437,10 @@ PrefabInstance:
 --- !u!4 &7993220275093502679 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4ca173a91830e1344859a1ca6b8af834, type: 3}
+  m_PrefabInstance: {fileID: 7595081082233986364}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &9126179199663079864 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 4ca173a91830e1344859a1ca6b8af834, type: 3}
   m_PrefabInstance: {fileID: 7595081082233986364}
   m_PrefabAsset: {fileID: 0}

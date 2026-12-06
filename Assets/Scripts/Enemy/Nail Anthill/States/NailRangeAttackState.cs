@@ -3,15 +3,9 @@ using UnityEngine;
 
 public class NailRangeAttackState : NailAntAIStateBase
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public override void Enter()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        base.Enter();
+        brain.TriggerReaction(Reaction.AggroExclamation);
     }
 }

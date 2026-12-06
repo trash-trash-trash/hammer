@@ -23,9 +23,8 @@ public class HammerAttack : MonoBehaviour
     public void Attack()
     {
         Vector3 attackPosition = attackPoint.position;
-        StartCoroutine(AttackRoutine(attackPosition));
-        
         AnnounceHammerHit?.Invoke();
+        StartCoroutine(AttackRoutine(attackPosition));
     }
 
     private IEnumerator AttackRoutine(Vector3 attackPosition)
@@ -55,15 +54,17 @@ public class HammerAttack : MonoBehaviour
 
                 Rigidbody rb = hit.attachedRigidbody;
 
-                if (rb == null) continue;
-
-                rb.AddExplosionForce(
-                    explosionForce,
-                    attackPosition,
-                    explosionRadius,
-                    upwardsModifier,
-                    ForceMode.Impulse
-                );
+                if (rb != null)
+                {
+                    rb.isKinematic = false;
+                    rb.AddExplosionForce(
+                        explosionForce,
+                        attackPosition,
+                        explosionRadius,
+                        upwardsModifier,
+                        ForceMode.Impulse
+                    );
+                }
             }
             
             timer += Time.deltaTime;
