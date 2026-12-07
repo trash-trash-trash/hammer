@@ -11,4 +11,5 @@ public class NailAntAIStateBase : AntAIState
         base.Create(aGameObject);
         brain = aGameObject.GetComponentInParent<NailAntAIBrain>();
     }
+
 }

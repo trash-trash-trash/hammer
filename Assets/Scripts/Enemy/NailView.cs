@@ -1,34 +1,41 @@
+using System;
 using UnityEngine;
 
 public class NailView : MonoBehaviour
 {
-   public Health health;
-   
-   public Material normalMaterial;
-   
-   public Material deathMaterial;
-   
-   public MeshRenderer meshRenderer;
+    public NailAntAIBrain brain;
 
-   // void Start()
-   // {
-   //    health.AnnounceIsAlive += Ded;
-   // }
-   //
-   // private void Ded(bool obj)
-   // {
-   //    if (!obj)
-   //    {
-   //       meshRenderer.material = deathMaterial;
-   //    }
-   //    else
-   //    {
-   //       meshRenderer.material = normalMaterial;
-   //    }
-   // }
-   //
-   // void OnDestroy()
-   // {
-   //    health.AnnounceIsAlive -= Ded;
-   // }
+    public DOTWEENJumpAnimation jumpAnimation;
+
+    private void Awake()
+    {
+        brain.AnnounceJump += PlayJump;
+    }
+
+    private void PlayJump(DOTWEENJump newJump)
+    {
+        switch (newJump)
+        {
+            case DOTWEENJump.Stop:
+                jumpAnimation.StopAnimation();
+                break;
+            case DOTWEENJump.JumpOnce:
+                jumpAnimation.PlayJumpOnce();
+                break;
+            case DOTWEENJump.JumpRepeat:
+                jumpAnimation.PlayJumpLoop();
+                break;
+            case DOTWEENJump.StartJump:
+                jumpAnimation.StartJump();
+                break;
+            case DOTWEENJump.EndJump:
+                jumpAnimation.LandJump();
+                break;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        brain.AnnounceJump -= PlayJump;
+    }
 }

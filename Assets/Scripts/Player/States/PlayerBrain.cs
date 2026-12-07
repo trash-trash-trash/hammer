@@ -29,6 +29,8 @@ public class PlayerBrain : MonoBehaviour
 
     private GameObject prevObj;
 
+    public Transform physicalBody;
+
     public Dictionary<PlayerStates, GameObject> playerStatesDict = new Dictionary<PlayerStates, GameObject>();
 
     void Start()

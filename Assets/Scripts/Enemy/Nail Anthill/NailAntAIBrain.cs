@@ -14,6 +14,8 @@ public class NailAntAIBrain : MonoBehaviour, ISense
     // public float attackRange = 2f;
     // public float rangedAttackRange = 8f;
 
+    public Transform playerTransform;
+
     public bool aggro = false;
     public bool isAlive = true;
     public bool awareOfCoin = false;
@@ -22,23 +24,25 @@ public class NailAntAIBrain : MonoBehaviour, ISense
     public bool playerDead = false;
     public bool happy = false;
     public bool confused = false;
+    public bool attacking = false;
 
     public CoinInventory coinInventory;
     public CoinMemory coinMemory;
     public CoinToss coinToss;
     public Health heath;
+    public NailAttack nailAttack;
     public NavMeshAgent navMeshAgent;
     public Rigidbody rb;
 
     [SerializeField] private Vector2Int randomCoinAmount = new Vector2Int(0, 3);
+
+    //does this go here?
+    public event Action<DOTWEENJump> AnnounceJump;
     
     public event Action<Reaction> AnnounceReactionImage;
+
+    public event Action<NailSounds> AnnounceNailSound;
     
-    public int GetRandomCoinAmount()
-    {
-        //add one to make it inclusive
-        return Random.Range(randomCoinAmount.x, randomCoinAmount.y + 1);
-    }
     
     void Start()
     {
@@ -47,8 +51,17 @@ public class NailAntAIBrain : MonoBehaviour, ISense
         
         int coinAmount  = GetRandomCoinAmount();
         coinInventory.SpawnAndAddCoin(coinAmount, CoinType.Gold);
+        
+        GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
+        PlayerBrain playerBrain = playerObject.GetComponent<PlayerBrain>();
+        playerTransform = playerBrain.physicalBody;
     }
 
+    public int GetRandomCoinAmount()
+    {
+        //add one to make it inclusive
+        return Random.Range(randomCoinAmount.x, randomCoinAmount.y + 1);
+    }
     public void CollectConditions(AntAIAgent aAgent, AntAICondition aWorldState)
     {
         aWorldState.Set(NailScenario.Aggro, aggro);
@@ -59,6 +72,12 @@ public class NailAntAIBrain : MonoBehaviour, ISense
         aWorldState.Set(NailScenario.Confused, confused);
         aWorldState.Set(NailScenario.Happy, happy);
         aWorldState.Set(NailScenario.PlayerDead, playerDead);
+        aWorldState.Set(NailScenario.Attacking, attacking);
+    }
+
+    public void MakeSound(NailSounds sound)
+    {
+        AnnounceNailSound?.Invoke(sound);
     }
 
     private void SetAwareOfCoin(bool input)
@@ -74,6 +93,11 @@ public class NailAntAIBrain : MonoBehaviour, ISense
         isAlive = currentLifeStatus;
     }
 
+    public void SetJump(DOTWEENJump newJump)
+    {
+        AnnounceJump?.Invoke(newJump);
+    }
+    
     public void TriggerReaction(Reaction reaction)
     {
         AnnounceReactionImage?.Invoke(reaction);

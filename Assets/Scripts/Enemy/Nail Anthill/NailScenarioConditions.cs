@@ -7,5 +7,6 @@ public enum NailScenario
     RangeAttackUser = 4,
     PlayerDead = 5,
     Confused = 6,
-    Happy = 7
+    Happy = 7,
+    Attacking = 8
 }

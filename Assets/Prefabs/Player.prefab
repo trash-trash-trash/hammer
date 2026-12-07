@@ -302,6 +302,7 @@ MonoBehaviour:
   swingObj: {fileID: 7797223660163376774}
   talkObj: {fileID: 4950988858926110500}
   menuObj: {fileID: 1566789579794806864}
+  physicalBody: {fileID: 7244824218688079551}
 --- !u!114 &6994053474641353022
 MonoBehaviour:
   m_ObjectHideFlags: 0

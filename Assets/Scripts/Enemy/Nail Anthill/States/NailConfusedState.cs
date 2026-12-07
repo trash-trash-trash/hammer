@@ -15,6 +15,7 @@ public class NailConfusedState : NailAntAIStateBase
 
     IEnumerator React()
     {
+        brain.MakeSound(NailSounds.Confused);
         yield return new WaitForSeconds(reactionTime);
         brain.confused = false;
     }

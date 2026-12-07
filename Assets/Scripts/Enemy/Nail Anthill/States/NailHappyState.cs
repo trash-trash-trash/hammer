@@ -10,12 +10,19 @@ public class NailHappyState : NailAntAIStateBase
     {
         base.Enter();
         brain.TriggerReaction(Reaction.HappyFace);
+        brain.MakeSound(NailSounds.Happy);
         StartCoroutine(React());
     }
 
     IEnumerator React()
     {
         yield return new WaitForSeconds(reactionTime);
+        brain.happy = false;
+    }
+
+    public override void Exit()
+    {
+        base.Exit();
         brain.happy = false;
     }
 }

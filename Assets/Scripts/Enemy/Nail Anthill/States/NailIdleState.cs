@@ -7,5 +7,6 @@ public class NailIdleState : NailAntAIStateBase
     {
         base.Enter();
         brain.TriggerReaction(Reaction.None);
+        brain.SetJump(DOTWEENJump.JumpRepeat);
     }
 }

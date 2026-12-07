@@ -12,6 +12,7 @@ public class NailDeathState : NailAntAIStateBase
         brain.navMeshAgent.enabled = false;
         Debug.Log("Nail Death State");
         brain.TriggerReaction(Reaction.None);
+        brain.MakeSound(NailSounds.TakeDamage);
 
         if (brain.coinInventory.coinsCollected.Count > 0)
             StartCoroutine(TossCoinsCoro());
