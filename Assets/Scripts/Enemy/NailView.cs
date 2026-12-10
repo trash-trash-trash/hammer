@@ -32,6 +32,7 @@ public class NailView : MonoBehaviour
                 jumpAnimation.LandJump();
                 break;
         }
+        Debug.Log(newJump);
     }
 
     private void OnDestroy()

@@ -37,7 +37,7 @@ MonoBehaviour:
     isDefault: 0
     state: {fileID: 4776462013368383058, guid: 23d2551b6d90f804cb32507e039cac67, type: 3}
     cost: 1
-    position: {x: 702.4001, y: 54.755554}
+    position: {x: 925.73334, y: 73.644455}
     pre:
     - id: 1
       value: 1
@@ -48,6 +48,8 @@ MonoBehaviour:
     - id: 7
       value: 0
     - id: 8
+      value: 0
+    - id: 0
       value: 0
     post:
     - id: 1
@@ -67,6 +69,8 @@ MonoBehaviour:
     - id: 4
       value: 0
     - id: 8
+      value: 1
+    - id: 3
       value: 1
     post:
     - id: 5
@@ -109,7 +113,7 @@ MonoBehaviour:
     isDefault: 0
     state: {fileID: 2158400911270443464, guid: f5dc00d6e68e0b644a411a4de7def7d6, type: 3}
     cost: 0
-    position: {x: 1213.1111, y: 202.44441}
+    position: {x: 1164.2222, y: 110.2222}
     pre:
     - id: 2
       value: 1
@@ -128,7 +132,7 @@ MonoBehaviour:
     isDefault: 0
     state: {fileID: 4021914156777181151, guid: 142e69a207a4bbd45b696cf7a2879835, type: 3}
     cost: 0
-    position: {x: 1439.7782, y: 353.7778}
+    position: {x: 1438.6671, y: 406.00003}
     pre:
     - id: 2
       value: 1
@@ -181,7 +185,7 @@ MonoBehaviour:
     - id: 2
       value: 1
   worldStates:
-  - position: {x: 261.3332, y: 594.6666}
+  - position: {x: 260.22205, y: 594.6666}
     isAutoUpdate: 1
     list:
     - id: 0
@@ -191,7 +195,7 @@ MonoBehaviour:
     - id: 2
       value: 1
     - id: 3
-      value: 0
+      value: 1
     - id: 4
       value: 0
     - id: 5

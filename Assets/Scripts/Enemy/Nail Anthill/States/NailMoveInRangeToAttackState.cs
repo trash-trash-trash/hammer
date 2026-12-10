@@ -26,34 +26,36 @@ public class NailMoveInRangeToAttackState : NailAntAIStateBase
         hasDestination = false;
         hasDebugDestination = false;
 
+        // Check whether we are already close enough to attack.
+        if (IsWithinAttackRange())
+        {
+            Debug.Log("Nail: Already within attack range");
+
+            OnArrived();
+            return;
+        }
+
+        // Only search for a destination if we are too far away.
         PickDestination();
     }
 
-    public override void Execute(float aDeltaTime, float aTimeScale)
+    private bool IsWithinAttackRange()
     {
-        base.Execute(aDeltaTime, aTimeScale);
+        Vector3 direction = brain.transform.position -
+                            brain.playerTransform.position;
 
-        if (!hasDestination)
-            return;
+        direction.y = 0f;
 
-        if (brain.navMeshAgent.pathPending)
-            return;
-
-        if (brain.navMeshAgent.remainingDistance <= arrivalDistance)
-        {
-            hasDestination = false;
-
-            Debug.Log("Nail: Arrived at destination");
-
-            OnArrived();
-        }
+        return direction.magnitude <= playerRadius;
     }
 
     private void PickDestination()
     {
         Debug.Log("Nail: Searching for destination");
 
-        Vector3 directionToNail = brain.transform.position - brain.playerTransform.position;
+        Vector3 directionToNail = brain.transform.position -
+                                  brain.playerTransform.position;
+
         directionToNail.y = 0f;
 
         if (directionToNail.sqrMagnitude == 0f)
@@ -77,9 +79,14 @@ public class NailMoveInRangeToAttackState : NailAntAIStateBase
                 0.7f
             ).normalized;
 
-            Vector3 randomPoint = brain.playerTransform.position + direction * playerRadius;
+            Vector3 randomPoint = brain.playerTransform.position +
+                                  direction * playerRadius;
 
-            if (!NavMesh.SamplePosition(randomPoint, out NavMeshHit hit, 2f, NavMesh.AllAreas))
+            if (!NavMesh.SamplePosition(
+                    randomPoint,
+                    out NavMeshHit hit,
+                    2f,
+                    NavMesh.AllAreas))
                 continue;
 
             if (brain.navMeshAgent.SetDestination(hit.position))
@@ -97,6 +104,37 @@ public class NailMoveInRangeToAttackState : NailAntAIStateBase
 
         Debug.LogWarning("Nail: Could not find a valid destination");
     }
+
+    public override void Execute(float aDeltaTime, float aTimeScale)
+    {
+        base.Execute(aDeltaTime, aTimeScale);
+
+        // Already close enough? Start attacking.
+        if (IsWithinAttackRange())
+        {
+            hasDestination = false;
+            brain.navMeshAgent.ResetPath();
+
+            OnArrived();
+            return;
+        }
+
+        if (!hasDestination)
+            return;
+
+        if (brain.navMeshAgent.pathPending)
+            return;
+
+        if (brain.navMeshAgent.remainingDistance <= arrivalDistance)
+        {
+            hasDestination = false;
+
+            Debug.Log("Nail: Arrived at destination");
+
+            OnArrived();
+        }
+    }
+
 
     private void OnArrived()
     {

@@ -82,7 +82,7 @@ public class NailAntAIBrain : MonoBehaviour, ISense
 
     private void SetAwareOfCoin(bool input)
     {
-        if (input)
+        if (input && !aggro)
             awareOfCoin = true;
         else 
             awareOfCoin = false;

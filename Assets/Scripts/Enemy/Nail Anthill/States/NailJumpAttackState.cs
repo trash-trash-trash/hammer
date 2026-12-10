@@ -151,6 +151,8 @@ public class NailJumpAttackState : NailAntAIStateBase
     private void BeginAttack()
     {
         Debug.Log("Nail: Initiating jump attack");
+        
+        brain.TriggerReaction(Reaction.None);
 
         brain.nailAttack.TurnAttackOn();
         

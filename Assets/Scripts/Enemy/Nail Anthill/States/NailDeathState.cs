@@ -9,13 +9,14 @@ public class NailDeathState : NailAntAIStateBase
     public override void Enter()
     {
         base.Enter();
+        brain.SetJump(DOTWEENJump.Stop);
         brain.navMeshAgent.enabled = false;
         Debug.Log("Nail Death State");
         brain.TriggerReaction(Reaction.None);
         brain.MakeSound(NailSounds.TakeDamage);
-
-        if (brain.coinInventory.coinsCollected.Count > 0)
-            StartCoroutine(TossCoinsCoro());
+        //
+        // if (brain.coinInventory.coinsCollected.Count > 0)
+        //     StartCoroutine(TossCoinsCoro());
     }
 
     IEnumerator TossCoinsCoro()
