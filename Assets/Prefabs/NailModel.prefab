@@ -108,6 +108,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: nail
       objectReference: {fileID: 0}
+    - target: {fileID: 1386733167243511383, guid: 96549b4748e3c194fb89c7a2ec07ab1e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3123517124681488953, guid: 96549b4748e3c194fb89c7a2ec07ab1e, type: 3}
       propertyPath: m_Materials.Array.size
       value: 2
@@ -120,6 +124,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: c245400027d984d4ebab0628474d1f7a, type: 2}
+    - target: {fileID: 4299745928976086663, guid: 96549b4748e3c194fb89c7a2ec07ab1e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4442021340128709270, guid: 96549b4748e3c194fb89c7a2ec07ab1e, type: 3}
       propertyPath: m_Materials.Array.size
       value: 2

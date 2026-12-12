@@ -48,11 +48,14 @@ public class PlayerTalk : MonoBehaviour
 
     public void StopTalking()
     {
-        speakingTo.StopTalking();
-        isTalking = false;
-        playerBrain.ChangeState(PlayerStates.Idle);
-        dialogueManager.AnnounceDialogueDone -= StopTalking;
-        speakingTo = null;
+        if(speakingTo!=null)
+        {
+            speakingTo.StopTalking();
+            isTalking = false;
+            playerBrain.ChangeState(PlayerStates.Idle);
+            dialogueManager.AnnounceDialogueDone -= StopTalking;
+            speakingTo = null;
+        }
     }
 
     private void OnDestroy()

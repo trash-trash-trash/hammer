@@ -6,7 +6,8 @@ public class GameController : MonoBehaviour
 
     public PlayerInputs playerInputs;
     public TimeManager timeManager;
-
+    public NailProjectilePool nailProjectilePool;
+    
     void Awake()
     {
         Instance = this;

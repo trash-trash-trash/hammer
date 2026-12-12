@@ -31,6 +31,7 @@ public class NailAntAIBrain : MonoBehaviour, ISense
     public CoinToss coinToss;
     public Health heath;
     public NailAttack nailAttack;
+    public NailShootNail nailShoot;
     public NavMeshAgent navMeshAgent;
     public Rigidbody rb;
 

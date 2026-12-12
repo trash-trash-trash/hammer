@@ -23,8 +23,8 @@ public class DOTWEENJumpAnimation : MonoBehaviour
     public Vector3 stretchScale = new Vector3(0.8f, 1.3f, 0.8f);
 
     private Vector3 originalScale;
-    private Sequence jumpSequence;
-
+    public Sequence jumpSequence;
+    
     private void Awake()
     {
         originalScale = visual.localScale;
@@ -84,6 +84,8 @@ public class DOTWEENJumpAnimation : MonoBehaviour
     
     public void StopAnimation()
     {
+        Debug.Log("Stopping animation");
+        
         jumpSequence?.Kill();
         jumpSequence = null;
 

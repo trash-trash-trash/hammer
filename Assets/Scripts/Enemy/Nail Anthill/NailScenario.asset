@@ -98,6 +98,8 @@ MonoBehaviour:
     post:
     - id: 0
       value: 1
+    - id: 3
+      value: 1
   - name: Death
     isDefault: 0
     state: {fileID: 3978924003816816164, guid: d1bfb3fd097d3a242b34a33475712ff9, type: 3}
@@ -178,7 +180,7 @@ MonoBehaviour:
   goals:
   - name: KillPlayer
     isDefault: 1
-    position: {x: 1660.8887, y: 101.99999}
+    position: {x: 656.8886, y: 64.66666}
     conditions:
     - id: 5
       value: 1
@@ -189,13 +191,13 @@ MonoBehaviour:
     isAutoUpdate: 1
     list:
     - id: 0
-      value: 1
+      value: 0
     - id: 1
       value: 0
     - id: 2
-      value: 1
+      value: 0
     - id: 3
-      value: 1
+      value: 0
     - id: 4
       value: 0
     - id: 5
@@ -205,4 +207,4 @@ MonoBehaviour:
     - id: 7
       value: 0
     - id: 8
-      value: 1
+      value: 0
