@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 7828024869026547821}
   - component: {fileID: 4285500549360214285}
   - component: {fileID: 3483965981646368223}
-  - component: {fileID: 817679956608393465}
   m_Layer: 7
   m_Name: HammerHead
   m_TagString: Untagged
@@ -91,29 +90,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &817679956608393465
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1354528774588442231}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 2
-  m_Radius: 0.5000001
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
 --- !u!1 &1699425577161613433
 GameObject:
   m_ObjectHideFlags: 0
@@ -360,7 +336,6 @@ GameObject:
   - component: {fileID: 2023147750165059440}
   - component: {fileID: 5861252184641055291}
   - component: {fileID: 5026186963764581942}
-  - component: {fileID: 1013796369843784550}
   m_Layer: 7
   m_Name: Handle
   m_TagString: Untagged
@@ -440,29 +415,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &1013796369843784550
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5548333744852701303}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 2
-  m_Radius: 0.5000001
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
 --- !u!1 &5695744276324023961
 GameObject:
   m_ObjectHideFlags: 0
@@ -640,6 +592,7 @@ MonoBehaviour:
   explosionForce: 25
   explosionRadius: 5
   upwardsModifier: 100
+  verticalExplosionForce: 500
   attackDamage: -1
   hitObjects: []
 --- !u!114 &3923969581914099608
@@ -689,7 +642,6 @@ GameObject:
   - component: {fileID: 5596151173022444275}
   - component: {fileID: 4307983014814697999}
   - component: {fileID: 3563744695203014340}
-  - component: {fileID: 4631111991808039908}
   m_Layer: 7
   m_Name: PivotReference
   m_TagString: Untagged
@@ -769,27 +721,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!135 &4631111991808039908
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7311855760439331382}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &7868297533422598420
 GameObject:
   m_ObjectHideFlags: 0
@@ -881,7 +812,6 @@ GameObject:
   - component: {fileID: 4536616017881037370}
   - component: {fileID: 222244173133393008}
   - component: {fileID: 8467947073993404639}
-  - component: {fileID: 367684139119119801}
   m_Layer: 7
   m_Name: AttackPoint
   m_TagString: Untagged
@@ -961,27 +891,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!135 &367684139119119801
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8363302129309746873}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &9218002577155562129
 GameObject:
   m_ObjectHideFlags: 0

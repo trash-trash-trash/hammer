@@ -14,9 +14,9 @@ public class NailDeathState : NailAntAIStateBase
         Debug.Log("Nail Death State");
         brain.TriggerReaction(Reaction.None);
         brain.MakeSound(NailSounds.TakeDamage);
-        //
-        // if (brain.coinInventory.coinsCollected.Count > 0)
-        //     StartCoroutine(TossCoinsCoro());
+        
+        if (brain.coinInventory.coinsCollected.Count > 0)
+            StartCoroutine(TossCoinsCoro());
     }
 
     IEnumerator TossCoinsCoro()

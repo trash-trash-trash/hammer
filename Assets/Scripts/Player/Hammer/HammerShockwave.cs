@@ -9,10 +9,12 @@ public class HammerShockwave : MonoBehaviour
     public float shockwaveForce = 5f;
 
     public HammerAttack hammerAttack;
-
+    public HealExplosion healExplosion;
+    
     void Start()
     {
         hammerAttack.AnnounceHammerHit += ActivateShockwave;
+        healExplosion.AnnounceHealExplosion += ActivateShockwave;
     }
 
     public void ActivateShockwave()
@@ -40,5 +42,6 @@ public class HammerShockwave : MonoBehaviour
     private void OnDestroy()
     {
         hammerAttack.AnnounceHammerHit -= ActivateShockwave;
+        healExplosion.AnnounceHealExplosion  -= ActivateShockwave;
     }
 }

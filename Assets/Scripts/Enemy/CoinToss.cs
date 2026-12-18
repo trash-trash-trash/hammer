@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class CoinToss : MonoBehaviour
@@ -22,19 +23,23 @@ public class CoinToss : MonoBehaviour
 
         coinRigidbody = coin.rb;
         coin.Drop();
-        Toss(direction);
+        StartCoroutine(Toss(direction));
     }
 
-    private void Toss(Vector3 direction)
+    private IEnumerator Toss(Vector3 direction)
     {
-        coinRigidbody.position = tossOrigin.position
-                                           + Vector3.up * verticalOffset;
+        //capture the origin in world space
+        Vector3 dropPoint = tossOrigin.position;
+        //use the captured, rotation-independent world position
+        coinRigidbody.position = dropPoint + Vector3.up * verticalOffset;
         
         coinRigidbody.angularVelocity = Vector3.zero;
         coinRigidbody.linearVelocity = Vector3.zero;
 
         Vector3 tossVelocity = direction * tossHorizPower;
         tossVelocity.y = tossVertPower;
+
+        yield return new WaitForFixedUpdate();
 
         coinRigidbody.linearVelocity = tossVelocity;
     }

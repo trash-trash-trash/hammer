@@ -9,6 +9,8 @@ public enum PlayerStates
     Idle,
     Walk,
     Swing,
+    Heal,
+    Roll,
     Talk,
     Menu
 }
@@ -17,13 +19,17 @@ public class PlayerBrain : MonoBehaviour
 {
     public PlayerStates currentState;
 
+    public Health playerHealth;
     public PlayerAttack playerAttack;
     public PlayerCoinToss playerCoinToss;
+    public PlayerHeal playerHeal;
     public PlayerMovement playerMovement;
 
     public GameObject idleObj;
     public GameObject walkObj;
     public GameObject swingObj;
+    public GameObject healObj;
+    public GameObject rollObj;
     public GameObject talkObj;
     public GameObject menuObj;
 
@@ -38,6 +44,8 @@ public class PlayerBrain : MonoBehaviour
         playerStatesDict.Add(PlayerStates.Idle, idleObj);
         playerStatesDict.Add(PlayerStates.Walk, walkObj);
         playerStatesDict.Add(PlayerStates.Swing, swingObj);
+        playerStatesDict.Add(PlayerStates.Heal, healObj);
+        playerStatesDict.Add(PlayerStates.Roll, rollObj);
         playerStatesDict.Add(PlayerStates.Talk, talkObj);
         playerStatesDict.Add(PlayerStates.Menu, menuObj);
 
@@ -50,17 +58,8 @@ public class PlayerBrain : MonoBehaviour
     {
         if (hammerState == HammerState.Swing)
         {
-            playerMovement.FlipCanMove(false);
-            StartCoroutine(CooldownTilPlayerCanMoveAgain());
+           ChangeState(PlayerStates.Swing);
         }
-    }
-
-    IEnumerator CooldownTilPlayerCanMoveAgain()
-    {
-        yield return new WaitForSeconds(playerAttack.hammerBrain.hammerSwing.slamDuration);
-        yield return new WaitForSeconds(playerAttack.hammerBrain.hammerSwing.swingCooldown/2);
-        
-        playerMovement.FlipCanMove(true);
     }
 
     public void ChangeState(PlayerStates newState)

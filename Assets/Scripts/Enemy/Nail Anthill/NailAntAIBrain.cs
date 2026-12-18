@@ -25,6 +25,8 @@ public class NailAntAIBrain : MonoBehaviour, ISense
     public bool happy = false;
     public bool confused = false;
     public bool attacking = false;
+    public bool celebratingPlayerDeath = false;
+    public bool fixatedOnCoin = false;
 
     public CoinInventory coinInventory;
     public CoinMemory coinMemory;
@@ -39,23 +41,40 @@ public class NailAntAIBrain : MonoBehaviour, ISense
 
     //does this go here?
     public event Action<DOTWEENJump> AnnounceJump;
-    
+
     public event Action<Reaction> AnnounceReactionImage;
 
     public event Action<NailSounds> AnnounceNailSound;
-    
-    
-    void Start()
+
+
+    void OnEnable()
     {
         heath.AnnounceIsAlive += SetIsAlive;
         coinMemory.AnnounceMemoryNoMemory += SetAwareOfCoin;
-        
-        int coinAmount  = GetRandomCoinAmount();
+
+        int coinAmount = GetRandomCoinAmount();
         coinInventory.SpawnAndAddCoin(coinAmount, CoinType.Gold);
-        
+
         GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
         PlayerBrain playerBrain = playerObject.GetComponent<PlayerBrain>();
         playerTransform = playerBrain.physicalBody;
+
+        playerBrain.playerHealth.AnnounceIsAlive += SetCelebrate;
+    }
+
+    private void SetCelebrate(bool playerIsAlive)
+    {
+        Debug.Log(playerIsAlive);
+        if (!playerIsAlive)
+        {
+            celebratingPlayerDeath = true;
+            playerDead = true;
+        }
+        else
+        {
+            celebratingPlayerDeath = false;
+            playerDead = false;
+        }
     }
 
     public int GetRandomCoinAmount()
@@ -63,6 +82,7 @@ public class NailAntAIBrain : MonoBehaviour, ISense
         //add one to make it inclusive
         return Random.Range(randomCoinAmount.x, randomCoinAmount.y + 1);
     }
+
     public void CollectConditions(AntAIAgent aAgent, AntAICondition aWorldState)
     {
         aWorldState.Set(NailScenario.Aggro, aggro);
@@ -74,6 +94,8 @@ public class NailAntAIBrain : MonoBehaviour, ISense
         aWorldState.Set(NailScenario.Happy, happy);
         aWorldState.Set(NailScenario.PlayerDead, playerDead);
         aWorldState.Set(NailScenario.Attacking, attacking);
+        aWorldState.Set(NailScenario.CelebratingPlayerDeath, celebratingPlayerDeath);
+        aWorldState.Set(NailScenario.FixatedOnCoin, fixatedOnCoin);
     }
 
     public void MakeSound(NailSounds sound)
@@ -83,9 +105,15 @@ public class NailAntAIBrain : MonoBehaviour, ISense
 
     private void SetAwareOfCoin(bool input)
     {
+        if (input && fixatedOnCoin)
+        {
+            awareOfCoin = true;
+            return;
+        }
+
         if (input && !aggro)
             awareOfCoin = true;
-        else 
+        else
             awareOfCoin = false;
     }
 
@@ -98,7 +126,7 @@ public class NailAntAIBrain : MonoBehaviour, ISense
     {
         AnnounceJump?.Invoke(newJump);
     }
-    
+
     public void TriggerReaction(Reaction reaction)
     {
         AnnounceReactionImage?.Invoke(reaction);

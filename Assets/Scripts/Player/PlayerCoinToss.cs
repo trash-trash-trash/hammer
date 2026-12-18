@@ -20,7 +20,7 @@ public class PlayerCoinToss : MonoBehaviour
 
     void OnEnable()
     {
-        playerInputs.AnnounceLeftClick += AttemptToTossCoin;
+        playerInputs.AnnounceL += AttemptToTossCoin;
     }
 
     void Update()
@@ -81,6 +81,6 @@ public class PlayerCoinToss : MonoBehaviour
 
     void OnDisable()
     {
-        playerInputs.AnnounceLeftClick -= AttemptToTossCoin;
+        playerInputs.AnnounceL -= AttemptToTossCoin;
     }
 }

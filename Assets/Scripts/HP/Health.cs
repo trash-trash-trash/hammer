@@ -8,6 +8,10 @@ public class Health : MonoBehaviour
 
     public bool isAlive = false;
 
+    public bool canTakeDamage = true;
+
+    public bool damageReduced = false;
+
     public event Action<int> AnnounceCurrentHealth;
 
     public event Action<bool> AnnounceIsAlive;
@@ -20,13 +24,37 @@ public class Health : MonoBehaviour
     public void Res()
     {
         ChangeHP(maxHP);
-        isAlive = true;
+    }
+
+    public void FlipCanTakeDamage(bool input)
+    {
+        canTakeDamage = input;
+    }
+
+    public void FlipReduceDamage(bool input)
+    {
+        damageReduced = input;
     }
 
     public void ChangeHP(int amount)
     {
+        //immune to damage, ie negative amount
+        if (amount < 0)
+        {
+            if (!canTakeDamage)
+            {
+                return;
+            }
+
+            //reduces all damage to -1
+            if (damageReduced)
+            {
+                amount = -1;
+            }
+        }
+        
         currentHP += amount;
-        if (currentHP > maxHP)
+        if (currentHP >= maxHP)
             currentHP = maxHP;
         
         if (currentHP <= 0)
@@ -34,7 +62,13 @@ public class Health : MonoBehaviour
             currentHP = 0;
             isAlive = false;
         }
+        else
+        {
+            isAlive = true;
+        }
         
+        
+        Debug.Log("Changed HP by "+amount);
         AnnounceCurrentHealth?.Invoke(currentHP);
         AnnounceIsAlive?.Invoke(isAlive);
     }

@@ -14,6 +14,8 @@ public class HammerAttack : MonoBehaviour
     public float explosionRadius = 5f;
     public float upwardsModifier = 1f;
 
+    public float verticalExplosionForce = 500f;
+
     public int attackDamage = 0;
 
     public List<GameObject> hitObjects = new List<GameObject>();
@@ -62,6 +64,12 @@ public class HammerAttack : MonoBehaviour
                         attackPosition,
                         explosionRadius,
                         upwardsModifier,
+                        ForceMode.Impulse
+                    );
+                    
+                    // Additional guaranteed vertical force
+                    rb.AddForce(
+                        Vector3.up * verticalExplosionForce,
                         ForceMode.Impulse
                     );
                 }

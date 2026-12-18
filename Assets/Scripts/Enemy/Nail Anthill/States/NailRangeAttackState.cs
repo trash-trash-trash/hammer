@@ -44,8 +44,6 @@ public class NailRangeAttackState : NailAntAIStateBase
         cooldownTimer = 0f;
 
         phase = AttackPhase.Turning;
-
-        Debug.Log("Nail: Range attack - " + shotsToFire + " shots");
     }
 
     public override void Execute(float aDeltaTime, float aTimeScale)
@@ -108,11 +106,8 @@ public class NailRangeAttackState : NailAntAIStateBase
 
         shotsFired++;
 
-        Debug.Log("Nail: Fired shot " + shotsFired + "/" + shotsToFire);
-
         if (shotsFired >= shotsToFire)
         {
-            Debug.Log("Nail: Range attack finished");
             phase = AttackPhase.Finished;
         }
         else

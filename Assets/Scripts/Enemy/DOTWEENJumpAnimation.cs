@@ -24,7 +24,7 @@ public class DOTWEENJumpAnimation : MonoBehaviour
 
     private Vector3 originalScale;
     public Sequence jumpSequence;
-    
+
     private void Awake()
     {
         originalScale = visual.localScale;
@@ -32,7 +32,7 @@ public class DOTWEENJumpAnimation : MonoBehaviour
 
     public void StartJump()
     {
-        visual.DOKill();
+        StopAnimation();
 
         jumpSequence = DOTween.Sequence();
 
@@ -45,7 +45,7 @@ public class DOTWEENJumpAnimation : MonoBehaviour
 
     public void LandJump()
     {
-        visual.DOKill();
+        StopAnimation();
 
         jumpSequence = DOTween.Sequence();
 
@@ -62,10 +62,21 @@ public class DOTWEENJumpAnimation : MonoBehaviour
 
         jumpSequence = DOTween.Sequence();
 
-        jumpSequence.AppendCallback(StartJump);
-        jumpSequence.AppendInterval(squashDuration + stretchDuration + idleDuration);
-        jumpSequence.AppendCallback(LandJump);
-        jumpSequence.AppendInterval(landDuration * 2f + idleDuration);
+        jumpSequence.Append(visual.DOScale(
+            Vector3.Scale(originalScale, squashScale), squashDuration));
+
+        jumpSequence.Append(visual.DOScale(
+            Vector3.Scale(originalScale, stretchScale), stretchDuration));
+
+        jumpSequence.AppendInterval(idleDuration);
+
+        jumpSequence.Append(visual.DOScale(
+            Vector3.Scale(originalScale, squashScale), landDuration));
+
+        jumpSequence.Append(visual.DOScale(
+            originalScale, landDuration));
+
+        jumpSequence.AppendInterval(idleDuration);
 
         jumpSequence.SetLoops(-1);
     }
@@ -76,16 +87,27 @@ public class DOTWEENJumpAnimation : MonoBehaviour
 
         jumpSequence = DOTween.Sequence();
 
-        jumpSequence.AppendCallback(StartJump);
-        jumpSequence.AppendInterval(squashDuration + stretchDuration + idleDuration);
-        jumpSequence.AppendCallback(LandJump);
-        jumpSequence.AppendInterval(landDuration * 2f + idleDuration);
+        jumpSequence.Append(visual.DOScale(
+            Vector3.Scale(originalScale, squashScale), squashDuration));
+
+        jumpSequence.Append(visual.DOScale(
+            Vector3.Scale(originalScale, stretchScale), stretchDuration));
+
+        jumpSequence.AppendInterval(idleDuration);
+
+        jumpSequence.Append(visual.DOScale(
+            Vector3.Scale(originalScale, squashScale), landDuration));
+
+        jumpSequence.Append(visual.DOScale(
+            originalScale, landDuration));
+
+        jumpSequence.AppendInterval(idleDuration);
     }
-    
+
     public void StopAnimation()
     {
         Debug.Log("Stopping animation");
-        
+
         jumpSequence?.Kill();
         jumpSequence = null;
 
