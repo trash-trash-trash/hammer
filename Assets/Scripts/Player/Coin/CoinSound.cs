@@ -7,7 +7,8 @@ public class CoinSound : MonoBehaviour
 
     public AudioClip coinHitGroundSound;
     public AudioClip coinFlipSound;
-    public AudioSource audioSource;
+
+    public AudioClipPlayer audioClipPlayer;
 
     void Start()
     {
@@ -17,12 +18,12 @@ public class CoinSound : MonoBehaviour
 
     private void PlayCoinFlippedSound()
     {
-        audioSource.PlayOneShot(coinFlipSound);
+        audioClipPlayer.PlayClip(coinFlipSound);
     }
 
     private void PlayCoinHitGroundSound()
     {
-        audioSource.PlayOneShot(coinHitGroundSound);
+        audioClipPlayer.PlayClip(coinHitGroundSound);
     }
 
     private void OnDestroy()

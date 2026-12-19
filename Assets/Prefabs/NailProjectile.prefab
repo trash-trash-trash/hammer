@@ -98,6 +98,7 @@ MonoBehaviour:
   nailProjectilePool: {fileID: 0}
   damagedPlayer: 0
   damage: -10
+  rb: {fileID: 0}
 --- !u!1001 &8836359041865436711
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -113,6 +114,18 @@ PrefabInstance:
     - target: {fileID: 26202923406359022, guid: 0597a0e73ff196642afb9a3ce6774010, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 437777536028556449, guid: 0597a0e73ff196642afb9a3ce6774010, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 437777536028556449, guid: 0597a0e73ff196642afb9a3ce6774010, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 437777536028556449, guid: 0597a0e73ff196642afb9a3ce6774010, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 437777536028556449, guid: 0597a0e73ff196642afb9a3ce6774010, type: 3}
       propertyPath: m_LocalPosition.x

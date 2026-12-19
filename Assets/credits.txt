@@ -1,0 +1,5 @@
+coinPickup = coins3 by NoisyRedFox (freeSound)
+
+caution and gameOver = Terror build 1 by ThomEvans (freesound)
+
+aaa = Choir of Voices - Single Chord by bone666138 (freesound)

@@ -4,9 +4,10 @@ public class GameController : MonoBehaviour
 {
     public static GameController Instance;
 
-    public PlayerInputs playerInputs;
-    public TimeManager timeManager;
     public NailProjectilePool nailProjectilePool;
+    public PlayerInputs playerInputs;
+    public Quit quit;
+    public TimeManager timeManager;
     
     void Awake()
     {

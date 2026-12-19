@@ -55,7 +55,12 @@ public class CoinInventory : MonoBehaviour
         if (coinsCollected.Contains(usedCoin))
         {
             coinsCollected.Remove(usedCoin);
-            usedCoin.Drop();
+
+            //cant be right
+            if (usedCoin.coinType == CoinType.Gold)
+                usedCoin.DropGold();
+            else
+                usedCoin.DropSilver();
 
             AnnounceCoinCount?.Invoke(CurrentNumberOfCoins);
         }

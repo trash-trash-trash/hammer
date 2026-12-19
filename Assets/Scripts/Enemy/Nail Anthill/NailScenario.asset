@@ -34,14 +34,12 @@ MonoBehaviour:
       name: Attacking
     - id: 9
       name: CelebratingPlayerDeath
-    - id: 10
-      name: FixatedOnCoin
   actions:
   - name: GetCoin
     isDefault: 0
     state: {fileID: 4776462013368383058, guid: 23d2551b6d90f804cb32507e039cac67, type: 3}
     cost: 1
-    position: {x: 824.62225, y: 28.088913}
+    position: {x: 824.62225, y: 58.088913}
     pre:
     - id: 1
       value: 1
@@ -53,8 +51,6 @@ MonoBehaviour:
       value: 0
     - id: 8
       value: 0
-    - id: 0
-      value: 0
     post:
     - id: 1
       value: 0
@@ -62,7 +58,7 @@ MonoBehaviour:
     isDefault: 0
     state: {fileID: 7164673330472440602, guid: a10bb9db5bd10534ab5cb95e914bb067, type: 3}
     cost: 0
-    position: {x: 1438.0005, y: 133.1111}
+    position: {x: 1438.0005, y: 163.1111}
     pre:
     - id: 2
       value: 1
@@ -91,7 +87,7 @@ MonoBehaviour:
     isDefault: 1
     state: {fileID: 1395603810445609006, guid: 327b30ef00648df42ae9c9f6cf6d09bf, type: 3}
     cost: 2
-    position: {x: 279.76508, y: 56.54769}
+    position: {x: 279.76508, y: 86.54769}
     pre:
     - id: 0
       value: 0
@@ -116,7 +112,7 @@ MonoBehaviour:
     isDefault: 0
     state: {fileID: 3978924003816816164, guid: d1bfb3fd097d3a242b34a33475712ff9, type: 3}
     cost: 0
-    position: {x: 245.33319, y: 411.1111}
+    position: {x: 245.33319, y: 441.1111}
     pre:
     - id: 2
       value: 0
@@ -127,7 +123,7 @@ MonoBehaviour:
     isDefault: 0
     state: {fileID: 2158400911270443464, guid: f5dc00d6e68e0b644a411a4de7def7d6, type: 3}
     cost: 0
-    position: {x: 1162, y: 79.11109}
+    position: {x: 1116.4446, y: 73.55555}
     pre:
     - id: 2
       value: 1
@@ -137,6 +133,12 @@ MonoBehaviour:
       value: 0
     - id: 0
       value: 1
+    - id: 1
+      value: 0
+    - id: 6
+      value: 0
+    - id: 7
+      value: 0
     post:
     - id: 3
       value: 1
@@ -144,7 +146,7 @@ MonoBehaviour:
     isDefault: 0
     state: {fileID: 4021914156777181151, guid: 142e69a207a4bbd45b696cf7a2879835, type: 3}
     cost: 0
-    position: {x: 1410.8893, y: 505.99997}
+    position: {x: 1410.8893, y: 536}
     pre:
     - id: 2
       value: 1
@@ -171,7 +173,7 @@ MonoBehaviour:
     isDefault: 0
     state: {fileID: 7316784174777295225, guid: 9af8b01b8a708b440bfd345ee985d470, type: 3}
     cost: 0
-    position: {x: 447.6667, y: 402.22223}
+    position: {x: 447.6667, y: 432.22223}
     pre:
     - id: 2
       value: 1
@@ -184,7 +186,7 @@ MonoBehaviour:
     isDefault: 0
     state: {fileID: 8854327621861088351, guid: 159cd85fec3f5e648b707400bbd4e90d, type: 3}
     cost: 0
-    position: {x: 645.4444, y: 399.99997}
+    position: {x: 645.4444, y: 429.99997}
     pre:
     - id: 2
       value: 1
@@ -197,7 +199,7 @@ MonoBehaviour:
     isDefault: 0
     state: {fileID: 8854327621861088351, guid: 2c717ee0ec6a9a7439ecae60a319d893, type: 3}
     cost: 0
-    position: {x: 1013.3335, y: 461.1111}
+    position: {x: 1013.3335, y: 491.1111}
     pre:
     - id: 2
       value: 1
@@ -209,7 +211,7 @@ MonoBehaviour:
   goals:
   - name: KillPlayer
     isDefault: 1
-    position: {x: 611.8649, y: 113.60821}
+    position: {x: 611.8649, y: 143.60822}
     conditions:
     - id: 5
       value: 1
@@ -218,17 +220,17 @@ MonoBehaviour:
     - id: 9
       value: 0
   worldStates:
-  - position: {x: 263.3333, y: 711.1111}
+  - position: {x: 263.3333, y: 741.1111}
     isAutoUpdate: 1
     list:
     - id: 0
-      value: 0
-    - id: 1
       value: 1
+    - id: 1
+      value: 0
     - id: 2
       value: 1
     - id: 3
-      value: 0
+      value: 1
     - id: 4
       value: 0
     - id: 5
@@ -238,8 +240,6 @@ MonoBehaviour:
     - id: 7
       value: 0
     - id: 8
-      value: 0
+      value: 1
     - id: 9
-      value: 0
-    - id: 10
       value: 0

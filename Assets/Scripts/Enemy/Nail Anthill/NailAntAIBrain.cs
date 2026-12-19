@@ -26,6 +26,8 @@ public class NailAntAIBrain : MonoBehaviour, ISense
     public bool confused = false;
     public bool attacking = false;
     public bool celebratingPlayerDeath = false;
+    
+    //will focus on coins above all else
     public bool fixatedOnCoin = false;
 
     public CoinInventory coinInventory;
@@ -52,11 +54,12 @@ public class NailAntAIBrain : MonoBehaviour, ISense
         heath.AnnounceIsAlive += SetIsAlive;
         coinMemory.AnnounceMemoryNoMemory += SetAwareOfCoin;
 
+        //gives nails random gold coins
         int coinAmount = GetRandomCoinAmount();
         coinInventory.SpawnAndAddCoin(coinAmount, CoinType.Gold);
 
         GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
-        PlayerBrain playerBrain = playerObject.GetComponent<PlayerBrain>();
+        PlayerBrain playerBrain = playerObject.GetComponentInParent<PlayerBrain>();
         playerTransform = playerBrain.physicalBody;
 
         playerBrain.playerHealth.AnnounceIsAlive += SetCelebrate;
@@ -95,7 +98,6 @@ public class NailAntAIBrain : MonoBehaviour, ISense
         aWorldState.Set(NailScenario.PlayerDead, playerDead);
         aWorldState.Set(NailScenario.Attacking, attacking);
         aWorldState.Set(NailScenario.CelebratingPlayerDeath, celebratingPlayerDeath);
-        aWorldState.Set(NailScenario.FixatedOnCoin, fixatedOnCoin);
     }
 
     public void MakeSound(NailSounds sound)

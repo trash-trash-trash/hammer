@@ -12,7 +12,6 @@ public class NailProjectile : MonoBehaviour
 
     void Start()
     {
-        //nail projectile ignores enemy and nail projectile layer
         Physics.IgnoreLayerCollision(12, 8);
         Physics.IgnoreLayerCollision(12, 12);
 
@@ -26,8 +25,20 @@ public class NailProjectile : MonoBehaviour
         if (playerHealth != null && !damagedPlayer)
         {
             damagedPlayer = true;
+
             playerHealth.ChangeHP(damage);
-            nailProjectilePool.NailUsedAddToPool(gameObject);
+
+            NailAttachmentPoints attachmentPoints =
+                playerHealth.GetComponent<NailAttachmentPoints>();
+
+            if (attachmentPoints != null)
+            {
+                attachmentPoints.AttachNail(gameObject);
+            }
+            else
+            {
+                nailProjectilePool.NailUsedAddToPool(gameObject);
+            }
         }
     }
 }

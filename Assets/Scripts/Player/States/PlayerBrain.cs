@@ -12,7 +12,8 @@ public enum PlayerStates
     Heal,
     Roll,
     Talk,
-    Menu
+    Menu,
+    Dead
 }
 
 public class PlayerBrain : MonoBehaviour
@@ -32,6 +33,7 @@ public class PlayerBrain : MonoBehaviour
     public GameObject rollObj;
     public GameObject talkObj;
     public GameObject menuObj;
+    public GameObject deadObj;
 
     private GameObject prevObj;
 
@@ -48,10 +50,21 @@ public class PlayerBrain : MonoBehaviour
         playerStatesDict.Add(PlayerStates.Roll, rollObj);
         playerStatesDict.Add(PlayerStates.Talk, talkObj);
         playerStatesDict.Add(PlayerStates.Menu, menuObj);
+        playerStatesDict.Add(PlayerStates.Dead, deadObj);
 
         ChangeState(PlayerStates.Idle);
 
         playerAttack.hammerBrain.AnnounceHammerState += StopPlayerMovementDuringHammerAttack;
+
+        playerHealth.AnnounceIsAlive += Death;
+    }
+
+    private void Death(bool isAlive)
+    {
+        if (!isAlive)
+        {
+            ChangeState(PlayerStates.Dead);
+        }
     }
 
     private void StopPlayerMovementDuringHammerAttack(HammerState hammerState)

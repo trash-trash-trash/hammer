@@ -1,3 +1,4 @@
+
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -5,9 +6,11 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     public PlayerInputs playerInputs;
-
     public Rigidbody rb;
 
+    [SerializeField] private PlayerStamina playerStamina;
+
+    [Header("Movement")]
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float chargingHealSpeed = 1f;
     [SerializeField] private float rotationSpeed = 10f;
@@ -17,6 +20,7 @@ public class PlayerMovement : MonoBehaviour
     public bool canMove = true;
 
     [SerializeField] private float sprintMultiplier = 2f;
+
     public bool isSprinting = false;
     public bool isChargingHeal = false;
 
@@ -39,7 +43,9 @@ public class PlayerMovement : MonoBehaviour
 
     public void ToggleSprinting(bool input)
     {
-        isSprinting = input;
+        isSprinting = input && playerStamina.CanSprint;
+
+        playerStamina.SetSprinting(isSprinting);
     }
 
     public void FlipIsChargingHeal(bool input)
@@ -57,14 +63,14 @@ public class PlayerMovement : MonoBehaviour
 
         Vector2 moveInput = playerInputs.moveInput;
 
-        Vector3 moveDirection = new Vector3(moveInput.x, 0f, moveInput.y);
+        Vector3 moveDirection = new Vector3(
+            moveInput.x, 0f, moveInput.y
+        );
 
-        //determine if currentSpeed is moveSpeed or chargingHeal
         float currentSpeed = isChargingHeal
             ? chargingHealSpeed
             : moveSpeed;
 
-        //if not chargingHeal and isSprinting apply sprint multiplier
         if (isSprinting && !isChargingHeal)
             currentSpeed *= sprintMultiplier;
 
@@ -72,7 +78,8 @@ public class PlayerMovement : MonoBehaviour
 
         if (moveDirection.sqrMagnitude > 0.01f && canRotate)
         {
-            Quaternion targetRotation = Quaternion.LookRotation(moveDirection);
+            Quaternion targetRotation =
+                Quaternion.LookRotation(moveDirection);
 
             playerTransform.rotation = Quaternion.Slerp(
                 playerTransform.rotation,

@@ -19,7 +19,7 @@ public class HealExplosion : MonoBehaviour
 
     [Header("Knockback")]
     public float explosionForce = 500f;
-    public float explosionRadius = 5f;
+    [SerializeField]private float explosionRadius = 5f;
     public float upwardsModifier = 1f;
     public float verticalExplosionForce = 500f;
 
@@ -104,6 +104,8 @@ public class HealExplosion : MonoBehaviour
                 // Apply knockback
                 if (rb != null)
                 {
+                    explosionRadius = healSphere.transform.localScale.x;
+                    
                     rb.isKinematic = false;
 
                     rb.AddExplosionForce(

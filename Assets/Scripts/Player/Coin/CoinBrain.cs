@@ -37,7 +37,7 @@ public class CoinBrain : MonoBehaviour
         AnnounceCollected?.Invoke();
     }
 
-    public void Drop()
+    public void DropSilver()
     {
         transform.SetParent(null, true);
 
@@ -45,6 +45,20 @@ public class CoinBrain : MonoBehaviour
         rb.useGravity = true;
 
         coinImpact.FlipLookingToImpact(true);
+        coinSpin.StartSpin();
+        coinTimer.StartTimer();
+
+        AnnounceDropped?.Invoke();
+    }
+
+    public void DropGold()
+    {
+        transform.SetParent(null, true);
+
+        rb.isKinematic = false;
+        rb.useGravity = true;
+
+        coinImpact.FlipLookingToImpact(false);
         coinSpin.StartSpin();
         coinTimer.StartTimer();
 
