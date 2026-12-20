@@ -1,4 +1,3 @@
-
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,13 +5,12 @@ using UnityEngine.UI;
 public class PlayerHealthView : MonoBehaviour
 {
     public Health health;
+    public PlayerSpawn playerSpawn;
 
-    [Header("Sliders")]
-    public Slider healthSlider;
+    [Header("Sliders")] public Slider healthSlider;
     public Slider damageSlider;
 
-    [Header("Damage Buffer")]
-    public float waitTime = .7f;
+    [Header("Damage Buffer")] public float waitTime = .7f;
     public float decreaseDuration = .1f;
 
     public Color damageColor = new Color(1f, 0.55f, 0.1f);
@@ -21,17 +19,29 @@ public class PlayerHealthView : MonoBehaviour
     private Coroutine damageRoutine;
     private int previousHealth;
 
-    private void Start()
+    private GameObject playerObj;
+
+    void Awake()
     {
-        healthSlider.maxValue = health.maxHP;
-        damageSlider.maxValue = health.maxHP;
+        playerSpawn.AnnouncePlayerSpawned += SetPlayerSliders;
+    }
 
-        previousHealth = health.currentHP;
+    private void SetPlayerSliders(GameObject obj)
+    {
+        if (playerObj == null)
+        {
+            health = obj.GetComponentInParent<Health>();
 
-        healthSlider.value = previousHealth;
-        damageSlider.value = previousHealth;
+            healthSlider.maxValue = health.maxHP;
+            damageSlider.maxValue = health.maxHP;
 
-        health.AnnounceCurrentHealth += SetHealth;
+            previousHealth = health.currentHP;
+
+            healthSlider.value = previousHealth;
+            damageSlider.value = previousHealth;
+
+            health.AnnounceCurrentHealth += SetHealth;
+        }
     }
 
     private void SetHealth(int newHealth)
@@ -97,5 +107,7 @@ public class PlayerHealthView : MonoBehaviour
     {
         if (health != null)
             health.AnnounceCurrentHealth -= SetHealth;
+
+        playerSpawn.AnnouncePlayerSpawned -= SetPlayerSliders;
     }
 }

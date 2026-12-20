@@ -31,8 +31,6 @@ public class HammerBrain : MonoBehaviour
     public HammerSwing hammerSwing;
 
     public Transform playerTransform;
-    
-    public Rigidbody rb;
 
     public bool nextAttackQueued = false;
 

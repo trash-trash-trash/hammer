@@ -113,7 +113,8 @@ public class NailAntAIBrain : MonoBehaviour, ISense
             return;
         }
 
-        if (input && !aggro)
+     //   if (input && !aggro)
+       if(input)
             awareOfCoin = true;
         else
             awareOfCoin = false;

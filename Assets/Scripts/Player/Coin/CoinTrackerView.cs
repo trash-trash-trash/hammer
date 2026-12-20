@@ -6,25 +6,39 @@ using UnityEngine.UI;
 public class CoinTrackerView : MonoBehaviour
 {
     public CoinTracker coinTracker;
-    
+    public PlayerSpawn playerSpawn;
+
     //gold coin currency
     public Image coinImage;
     public TMP_Text coinText;
-    
+
     //silver coin ability
     public Image silverCoinImage;
     public TMP_Text silverCoinText;
-    
+
     public float pulseScale = 1.3f;
     public float pulseDuration = 0.2f;
 
     private Vector3 originalScale;
 
+    private GameObject playerObj;
+
     void Awake()
     {
         originalScale = coinImage.transform.localScale;
-        coinTracker.AnnounceGoldCoinCount += SetCoinText;
-        coinTracker.AnnounceSilverCoinCount += SetCoinAbilityText;
+        playerSpawn.AnnouncePlayerSpawned += GrabCoinTrackerFromPlayer;
+    }
+
+    private void GrabCoinTrackerFromPlayer(GameObject obj)
+    {
+        if (playerObj == null)
+        {
+            playerObj = obj;
+
+            coinTracker = playerObj.GetComponentInParent<CoinTracker>();
+            coinTracker.AnnounceGoldCoinCount += SetCoinText;
+            coinTracker.AnnounceSilverCoinCount += SetCoinAbilityText;
+        }
     }
 
     private void SetCoinAbilityText(int amount)
@@ -51,7 +65,10 @@ public class CoinTrackerView : MonoBehaviour
 
     void OnDestroy()
     {
-        coinTracker.AnnounceCoinCount -= SetCoinText;
-        coinTracker.AnnounceSilverCoinCount -= SetCoinAbilityText;
+        if(coinTracker != null)
+        {
+            coinTracker.AnnounceCoinCount -= SetCoinText;
+            coinTracker.AnnounceSilverCoinCount -= SetCoinAbilityText;
+        }
     }
 }

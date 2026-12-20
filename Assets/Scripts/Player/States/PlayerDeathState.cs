@@ -5,11 +5,7 @@ public class PlayerDeathState : PlayerStateBase
     public override void OnEnable()
     {
         base.OnEnable();
-        playerBrain.playerAttack.FlipCanAttack(false);
-        playerBrain.playerCoinToss.FlipCanToss(false);
-        playerBrain.playerMovement.FlipCanMove(false);
-        playerBrain.playerMovement.FlipCanRotate(false);
-        playerBrain.playerHeal.FlipCanChargeHeal(false);
+        playerBrain.TurnOffInputs();
 
         playerBrain.playerHealth.AnnounceIsAlive += Res;
     }
@@ -18,13 +14,9 @@ public class PlayerDeathState : PlayerStateBase
     {
         if (isAlive)
         {
-            playerBrain.playerAttack.FlipCanAttack(true);
-            playerBrain.playerCoinToss.FlipCanToss(true);
-            playerBrain.playerMovement.FlipCanMove(true);
-            playerBrain.playerMovement.FlipCanRotate(true);
-            playerBrain.playerHeal.FlipCanChargeHeal(true);
+            playerBrain.TurnOnInputs();
 
-            playerBrain.ChangeState(PlayerStates.Idle);
+            playerBrain.ChangeState(PlayerStates.Spawn);
         }
     }
 

@@ -33,12 +33,11 @@ public class NailProjectile : MonoBehaviour
 
             if (attachmentPoints != null)
             {
-                attachmentPoints.AttachNail(gameObject);
+                attachmentPoints.AttachNail();
             }
-            else
-            {
-                nailProjectilePool.NailUsedAddToPool(gameObject);
-            }
+
+            //return the projectile to its pool.
+            nailProjectilePool.NailUsedAddToPool(gameObject);
         }
     }
 }

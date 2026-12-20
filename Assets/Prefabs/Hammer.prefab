@@ -27,8 +27,8 @@ Transform:
   m_GameObject: {fileID: 1354528774588442231}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 6.3, z: 0.00000047292}
-  m_LocalScale: {x: 6.5056534, y: 5.916806, z: 6.5056534}
+  m_LocalPosition: {x: -0, y: 7.85, z: 0.00000068471}
+  m_LocalScale: {x: 9.418885, y: 8.566352, z: 9.418885}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8871064896240509347}
@@ -352,8 +352,8 @@ Transform:
   m_GameObject: {fileID: 5548333744852701303}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.9, z: 0}
-  m_LocalScale: {x: 0.47674, y: 1.3281934, z: 0.47674}
+  m_LocalPosition: {x: 0, y: 0.12, z: 0}
+  m_LocalScale: {x: 0.47674, y: 3.1102307, z: 0.47674}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8871064896240509347}
@@ -519,7 +519,7 @@ GameObject:
   - component: {fileID: 3923969581914099608}
   - component: {fileID: 737034709828120288}
   m_Layer: 7
-  m_Name: HammerBrain
+  m_Name: Hammer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -533,7 +533,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6059347964360674276}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 2.41, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -585,15 +585,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HammerAttack
   attackPoint: {fileID: 4536616017881037370}
   attackRadius: 5
-  attackDuration: 0.5
+  attackDuration: 0.25
   attackLayers:
     serializedVersion: 2
-    m_Bits: 640
-  explosionForce: 25
+    m_Bits: 256
+  explosionForce: 100
   explosionRadius: 5
-  upwardsModifier: 100
-  verticalExplosionForce: 500
-  attackDamage: -1
+  upwardsModifier: 1
+  verticalExplosionForce: 150
+  attackDamage: -100
   hitObjects: []
 --- !u!114 &3923969581914099608
 MonoBehaviour:
@@ -608,9 +608,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HammerSwing
   hammerTransform: {fileID: 8871064896240509347}
-  pullBackDuration: 0.3
-  slamDuration: 0.1
-  returnDuration: 0.2
+  pullBackDuration: 0.7
+  slamDuration: 1
+  returnDuration: 0.7
   swingCooldown: 1.5
   rotating: 0
 --- !u!114 &737034709828120288
@@ -631,6 +631,7 @@ MonoBehaviour:
     m_Bits: 4294967295
   shockwaveForce: 5
   hammerAttack: {fileID: 4940032213247979865}
+  healExplosion: {fileID: 0}
 --- !u!1 &7311855760439331382
 GameObject:
   m_ObjectHideFlags: 0
@@ -745,8 +746,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7868297533422598420}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.68, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

@@ -12,6 +12,8 @@ public class GameOverScreen : MonoBehaviour
 
     public float fadeTime = 3f;
     public Image blackBackground;
+
+    public PlayerSpawn playerSpawn;
     
     //TODO: redo
     //tie this to player spawning
@@ -24,6 +26,7 @@ public class GameOverScreen : MonoBehaviour
     {
         if (!isAlive)
         {
+            playerHealth.AnnounceIsAlive -= OpenGameOverScreen;
             gameOverCanvasObj.SetActive(true);
             StartCoroutine(FadeToBlack());
         }

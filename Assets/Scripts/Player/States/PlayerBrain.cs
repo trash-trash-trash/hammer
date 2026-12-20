@@ -6,6 +6,7 @@ using UnityEngine;
 [Serializable]
 public enum PlayerStates
 {
+    Spawn,
     Idle,
     Walk,
     Swing,
@@ -20,12 +21,15 @@ public class PlayerBrain : MonoBehaviour
 {
     public PlayerStates currentState;
 
+    public HammerBrain hammerBrain;
     public Health playerHealth;
     public PlayerAttack playerAttack;
     public PlayerCoinToss playerCoinToss;
     public PlayerHeal playerHeal;
     public PlayerMovement playerMovement;
+    public PlaceObjectOnGround placeObjectOnGround;
 
+    public GameObject spawnObj;
     public GameObject idleObj;
     public GameObject walkObj;
     public GameObject swingObj;
@@ -43,6 +47,7 @@ public class PlayerBrain : MonoBehaviour
 
     void Start()
     {
+        playerStatesDict.Add(PlayerStates.Spawn, spawnObj);
         playerStatesDict.Add(PlayerStates.Idle, idleObj);
         playerStatesDict.Add(PlayerStates.Walk, walkObj);
         playerStatesDict.Add(PlayerStates.Swing, swingObj);
@@ -52,11 +57,34 @@ public class PlayerBrain : MonoBehaviour
         playerStatesDict.Add(PlayerStates.Menu, menuObj);
         playerStatesDict.Add(PlayerStates.Dead, deadObj);
 
-        ChangeState(PlayerStates.Idle);
+        ChangeState(PlayerStates.Spawn);
 
         playerAttack.hammerBrain.AnnounceHammerState += StopPlayerMovementDuringHammerAttack;
 
         playerHealth.AnnounceIsAlive += Death;
+    }
+
+    public void Spawn()
+    {
+        ChangeState(PlayerStates.Idle);
+    }
+
+    public void TurnOffInputs()
+    {
+        playerAttack.FlipCanAttack(false);
+        playerCoinToss.FlipCanToss(false);
+        playerMovement.FlipCanMove(false);
+        playerMovement.FlipCanRotate(false);
+        playerHeal.FlipCanChargeHeal(false);
+    }
+
+    public void TurnOnInputs()
+    {
+        playerAttack.FlipCanAttack(true);
+        playerCoinToss.FlipCanToss(true);
+        playerMovement.FlipCanMove(true);
+        playerMovement.FlipCanRotate(true);
+        playerHeal.FlipCanChargeHeal(true);
     }
 
     private void Death(bool isAlive)
@@ -71,7 +99,7 @@ public class PlayerBrain : MonoBehaviour
     {
         if (hammerState == HammerState.Swing)
         {
-           ChangeState(PlayerStates.Swing);
+            ChangeState(PlayerStates.Swing);
         }
     }
 
