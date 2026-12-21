@@ -26,6 +26,7 @@ public class Tutorial00CutsceneOnPlayerSpawn : TutorialTrigger
     private void Reset(PlayerBrain obj)
     {
         //should be impossible
-        ActivateTutorial00Cutscene();
+        if(activated)
+          ActivateTutorial00Cutscene();
     }
 }

@@ -43,9 +43,9 @@ public class PlayerSFX : MonoBehaviour
     {
         if (newCount > lastKnownGoldCount)
         {
-            lastKnownGoldCount = newCount;
             audioPlayer.PlayClip(pickupGoldCoin);
         }
+        lastKnownGoldCount = newCount;
     }
 
 
@@ -53,14 +53,17 @@ public class PlayerSFX : MonoBehaviour
     {
         if (newCount > lastKnownSilverCount)
         {
-            lastKnownSilverCount = newCount;
             audioPlayer.PlayClip(pickupSilverCoin);
         }
+        lastKnownSilverCount = newCount;
     }
 
     void OnDestroy()
     {
         coinTracker.AnnounceGoldCoinCount -= PlayGoldPickupNoise;
         coinTracker.AnnounceSilverCoinCount -= PlaySilverPickupNoise;
+        healExplosion.AnnounceHealExplosion -= AngelicChoir;
+
+        playerHealth.AnnounceIsAlive -= GameOver;
     }
 }

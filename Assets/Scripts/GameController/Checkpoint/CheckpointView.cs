@@ -13,6 +13,10 @@ public class CheckpointView : MonoBehaviour
     void Start()
     {
         checkpoint.AnnounceCheckpointState += SetColor;
+        
+        markedForPlayerSpawn = new Color (markedForPlayerSpawn.r,markedForPlayerSpawn.g,markedForPlayerSpawn.b,.5f);
+        active = new Color (active.r,active.g,active.b,.5f);
+        idle = new Color (idle.r,idle.g,idle.b,.5f);
     }
 
     private void SetColor(CheckpointState newState)

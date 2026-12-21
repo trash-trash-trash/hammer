@@ -44,7 +44,8 @@ public class CheckpointController : MonoBehaviour
         currentCheckpointIndex++;
 
         UpdateCheckpointStates();
-        Debug.Log("Checkpoint " + currentCheckpointIndex + "/" + levelCheckpoints.Count);
+        int count = levelCheckpoints.Count - 1;
+        Debug.Log("Checkpoint " + currentCheckpointIndex + "/" + count);
 
         if (currentCheckpointIndex == levelCheckpoints.Count - 1)
         {
