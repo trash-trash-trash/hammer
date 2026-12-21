@@ -83,7 +83,7 @@ public class NailGetCoinState : NailAntAIStateBase
         brain.navMeshAgent.SetDestination(target.position);
     }
 
-    private void SomeoneElseCollectedCoin()
+    private void SomeoneElseCollectedCoin(CoinBrain coinBrain1)
     {
         if (isProcessing)
             return;

@@ -34,14 +34,24 @@ public class DialogueManager : MonoBehaviour
 
     public void StartConversation(DialogueSO newDialogue)
     {
+        if (typingCoroutine != null)
+        {
+            StopCoroutine(typingCoroutine);
+            typingCoroutine = null;
+        }dialogueText.maxVisibleCharacters = int.MaxValue;
+
+        isTyping = false;
+
         currentDialogueSO = newDialogue;
         dialogueLines = new List<DialogueLine>(newDialogue.dialogueLines);
+
         currentLine = 0;
+        currentDialogue = "";
 
         dialogueBox.SetActive(true);
         dialogueText.text = "";
 
-        AdvanceDialogue();
+        LoadNextDialogue();
     }
 
     public void AdvanceDialogue()
@@ -49,7 +59,9 @@ public class DialogueManager : MonoBehaviour
         if (isTyping)
         {
             StopCoroutine(typingCoroutine);
-            dialogueText.text = currentDialogue;
+
+            dialogueText.maxVisibleCharacters = int.MaxValue;
+
             isTyping = false;
             typingCoroutine = null;
             return;
@@ -106,13 +118,22 @@ public class DialogueManager : MonoBehaviour
     private IEnumerator TypeDialogue()
     {
         isTyping = true;
-        dialogueText.text = "";
 
-        foreach (char letter in currentDialogue)
+        dialogueText.text = currentDialogue;
+        dialogueText.maxVisibleCharacters = 0;
+
+        dialogueText.ForceMeshUpdate();
+
+        int totalCharacters = dialogueText.textInfo.characterCount;
+
+        for (int i = 0; i < totalCharacters; i++)
         {
-            dialogueText.text += letter;
+            dialogueText.maxVisibleCharacters = i + 1;
+
             yield return new WaitForSeconds(letterDelay);
         }
+
+        dialogueText.maxVisibleCharacters = int.MaxValue;
 
         isTyping = false;
         typingCoroutine = null;
@@ -124,7 +145,6 @@ public class DialogueManager : MonoBehaviour
         {
             StopCoroutine(typingCoroutine);
             typingCoroutine = null;
-        }
 
         isTyping = false;
         currentLine = 0;
@@ -133,6 +153,7 @@ public class DialogueManager : MonoBehaviour
         dialogueLines.Clear();
         dialogueText.text = "";
 
+        }dialogueText.maxVisibleCharacters = int.MaxValue;
         dialogueBox.SetActive(false);
 
         AnnounceDialogueDone?.Invoke();

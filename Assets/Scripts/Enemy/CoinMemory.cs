@@ -10,7 +10,7 @@ public class SoundMemory
     public Vector3 soundPosition;
     public float timeHeard;
 
-    public Action collectedCallback;
+    public Action<CoinBrain> collectedCallback;
 
     public SoundMemory(CoinBrain coin, Vector3 position)
     {
@@ -61,7 +61,7 @@ public class CoinMemory : MonoBehaviour, IHear
 
         soundMemories.Add(newMemory);
 
-        newMemory.collectedCallback = () => RemoveMemory(newMemory);
+        newMemory.collectedCallback = (coinBrain) => RemoveMemory(newMemory);
         coin.AnnounceCollected += newMemory.collectedCallback;
 
         UpdateMostRecentCoin();
@@ -124,6 +124,7 @@ public class CoinMemory : MonoBehaviour, IHear
 
         if (memoryCoroutines.TryGetValue(memory, out Coroutine countdown))
         {
+            StopCoroutine(countdown);
             memoryCoroutines.Remove(memory);
         }
 

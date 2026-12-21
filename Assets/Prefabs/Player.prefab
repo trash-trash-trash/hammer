@@ -191,7 +191,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSFX
   pickupGoldCoin: {fileID: 8300000, guid: b447f0a2dd652464d9f25276994fa05a, type: 3}
-  pickupSilverCoin: {fileID: 8300000, guid: c693967ffc198d847a3b7536d406c35e, type: 3}
+  pickupSilverCoin: {fileID: 8300000, guid: 649e9b05bfc050641adde394f4ddacc0, type: 3}
   lastKnownGoldCount: 0
   lastKnownSilverCount: 0
   angelicChoir: {fileID: 8300000, guid: a7b2bddd0878af24a85a647d060a9e98, type: 3}
@@ -698,6 +698,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBrain
   currentState: 0
+  coinTracker: {fileID: 5774234262547993507}
   hammerBrain: {fileID: 8851435294934720038}
   playerHealth: {fileID: 5290681323099667582}
   playerAttack: {fileID: 7765007690743188360}
@@ -707,6 +708,7 @@ MonoBehaviour:
   playerMovement: {fileID: 1433097073605801660}
   placeObjectOnGround: {fileID: 5885428680790648900}
   playerStamina: {fileID: 2288079206774995839}
+  playerTalk: {fileID: 640932072334915085}
   spawnObj: {fileID: 5101650123415979182}
   idleObj: {fileID: 7945458887004981478}
   walkObj: {fileID: 185389160004299513}
@@ -832,7 +834,7 @@ MonoBehaviour:
   goldCoins: []
   silverCoins: []
   canPickUpCoins: 1
-  testing: 1
+  testing: 0
 --- !u!114 &2288079206774995839
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -866,7 +868,7 @@ MonoBehaviour:
   dialogueManager: {fileID: 0}
   playerBrain: {fileID: 8005032171634940520}
   playerInputs: {fileID: 6994053474641353022}
-  canITalk: 0
+  canTalk: 0
   isTalking: 0
   speakingTo: {fileID: 0}
 --- !u!1 &4667708718515843063

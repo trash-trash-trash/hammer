@@ -21,6 +21,7 @@ public class PlayerBrain : MonoBehaviour
 {
     public PlayerStates currentState;
 
+    public CoinTracker coinTracker;
     public HammerBrain hammerBrain;
     public Health playerHealth;
     public PlayerAttack playerAttack;
@@ -30,6 +31,7 @@ public class PlayerBrain : MonoBehaviour
     public PlayerMovement playerMovement;
     public PlaceObjectOnGround placeObjectOnGround;
     public PlayerStamina playerStamina;
+    public PlayerTalk playerTalk;
 
     public GameObject spawnObj;
     public GameObject idleObj;
@@ -46,6 +48,8 @@ public class PlayerBrain : MonoBehaviour
     public Transform physicalBody;
 
     public Dictionary<PlayerStates, GameObject> playerStatesDict = new Dictionary<PlayerStates, GameObject>();
+    
+    public event Action<PlayerStates> AnnouncePlayerState;
 
     void Start()
     {
@@ -59,16 +63,11 @@ public class PlayerBrain : MonoBehaviour
         playerStatesDict.Add(PlayerStates.Menu, menuObj);
         playerStatesDict.Add(PlayerStates.Dead, deadObj);
 
-        ChangeState(PlayerStates.Spawn);
-
         playerAttack.hammerBrain.AnnounceHammerState += StopPlayerMovementDuringHammerAttack;
 
         playerHealth.AnnounceIsAlive += Death;
-    }
-
-    public void Spawn()
-    {
-        ChangeState(PlayerStates.Idle);
+        
+        ChangeState(PlayerStates.Spawn);
     }
 
     public void TurnOffInputs()
@@ -115,7 +114,9 @@ public class PlayerBrain : MonoBehaviour
             obj.SetActive(true);
             prevObj = obj;
             currentState = newState;
+            Debug.Log(currentState);
         }
+        AnnouncePlayerState?.Invoke(currentState);
     }
 
     void OnDestroy()

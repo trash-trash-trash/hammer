@@ -17,11 +17,6 @@ public class PlayerSpawn : MonoBehaviour
 
     //on scene load / main menu play
 
-    void Start()
-    {
-        SpawnPlayer();
-    }
-
     public void SpawnPlayer()
     {
         if (playerObj == null)
@@ -62,6 +57,8 @@ public class PlayerSpawn : MonoBehaviour
         physicalBody.position = checkpointController.currentCheckpoint.transform.position;
         physicalBody.rotation = checkpointController.currentCheckpoint.transform.rotation;
         playerBrain.ChangeState(PlayerStates.Spawn);
+        AnnouncePlayerSpawned?.Invoke(playerBrain);
+        Debug.Log("Respawned " + playerObj);
     }
 
     private void Die(bool isAlive)

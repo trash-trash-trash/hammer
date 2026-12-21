@@ -22,7 +22,7 @@ public class CoinToss : MonoBehaviour
         );
 
         coinRigidbody = coin.rb;
-        coin.DropGold();
+        coin.Drop();
         StartCoroutine(Toss(direction));
     }
 

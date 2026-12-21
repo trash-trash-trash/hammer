@@ -10,7 +10,7 @@ public class DevTools : MonoBehaviour
 
     public Health playerHealth;
 
-    void Start()
+    void Awake()
     {
         playerSpawn.AnnouncePlayerSpawned += SetButtons;
     }
@@ -18,7 +18,6 @@ public class DevTools : MonoBehaviour
     private void SetButtons(PlayerBrain playerBrain)
     {
         playerHealth = playerBrain.playerHealth;
-        
         resPlayerButton.onClick.AddListener(ResPlayer);
         killPlayerButton.onClick.AddListener(KillPlayer);
     }

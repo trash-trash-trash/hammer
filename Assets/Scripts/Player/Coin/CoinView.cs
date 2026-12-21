@@ -19,7 +19,7 @@ public class CoinView : MonoBehaviour
         meshRenderer.enabled = true;
     }
 
-    private void TurnMeshRendererOff()
+    private void TurnMeshRendererOff(CoinBrain brain)
     {
         meshRenderer.enabled = false;
     }

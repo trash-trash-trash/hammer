@@ -10,6 +10,8 @@ public class CheckpointController : MonoBehaviour
 
     public PlayerSpawn playerSpawn;
 
+    public event Action<Checkpoint> AnnounceCheckpointActivated;
+
     public event Action AnnounceLevelBeaten;
 
     private int currentCheckpointIndex = 0;
@@ -73,5 +75,7 @@ public class CheckpointController : MonoBehaviour
                     CheckpointState.Idle);
             }
         }
+
+        AnnounceCheckpointActivated?.Invoke(levelCheckpoints[currentCheckpointIndex]);
     }
 }

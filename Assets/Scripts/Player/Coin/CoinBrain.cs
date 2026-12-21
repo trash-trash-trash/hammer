@@ -19,7 +19,7 @@ public class CoinBrain : MonoBehaviour
 
     public event Action<CoinType> AnnounceCoinType;
 
-    public event Action AnnounceCollected;
+    public event Action<CoinBrain> AnnounceCollected;
     public event Action AnnounceDropped;
 
     public void Collect(CoinInventory coinInventory)
@@ -34,34 +34,26 @@ public class CoinBrain : MonoBehaviour
 
         coinInventory.AddCoin(this);
 
-        AnnounceCollected?.Invoke();
+        AnnounceCollected?.Invoke(this);
     }
 
-    public void DropSilver()
+    public void Drop()
     {
+        if (coinType == CoinType.Silver)
+        {
+            coinImpact.FlipLookingToImpact(true);
+        }
+        else
+        {
+            coinImpact.FlipLookingToImpact(false);
+        }
+
         transform.SetParent(null, true);
 
         rb.isKinematic = false;
         rb.useGravity = true;
-
-        coinImpact.FlipLookingToImpact(true);
         coinSpin.StartSpin();
         coinTimer.StartTimer();
-
-        AnnounceDropped?.Invoke();
-    }
-
-    public void DropGold()
-    {
-        transform.SetParent(null, true);
-
-        rb.isKinematic = false;
-        rb.useGravity = true;
-
-        coinImpact.FlipLookingToImpact(false);
-        coinSpin.StartSpin();
-        coinTimer.StartTimer();
-
         AnnounceDropped?.Invoke();
     }
 

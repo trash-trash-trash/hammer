@@ -7,7 +7,7 @@ public class ITalk : MonoBehaviour
     public GameObject interactionIndicator;
 
     private bool playerInRange;
-    
+
     public DialogueManager dialogueManager;
 
     public DialogueSO dialogue;
@@ -17,13 +17,21 @@ public class ITalk : MonoBehaviour
     private void Start()
     {
         dialogueManager = DialogueManager.Instance;
-        interactionIndicator.SetActive(false);
+
+        FlipTextBoxOnOff(false);
     }
 
     public virtual void StartTalking()
     {
         AnnounceStartStopTalking?.Invoke(true);
         dialogueManager.StartConversation(dialogue);
+    }
+
+    public void StartTalkingAutomatically()
+    {
+        PlayerBrain playerBrain = GameController.Instance.playerBrain;
+
+        playerBrain.playerTalk.TalkTo(this);
     }
 
     public void StopTalking()
@@ -33,7 +41,8 @@ public class ITalk : MonoBehaviour
 
     public void FlipTextBoxOnOff(bool input)
     {
-        interactionIndicator.SetActive(input);
+        if (interactionIndicator != null)
+            interactionIndicator.SetActive(input);
     }
 
     private void OnTriggerStay(Collider other)
@@ -45,11 +54,11 @@ public class ITalk : MonoBehaviour
             PlayerTalk playerTalk = other.gameObject.GetComponentInParent<PlayerTalk>();
             if (playerTalk != null)
             {
-                if (!playerTalk.canITalk)
-                    playerTalk.FlipCanTalkTo(true);
-
                 if (playerTalk.speakingTo == null)
                     playerTalk.speakingTo = this;
+
+                if (!playerTalk.canTalk)
+                    playerTalk.FlipCanTalk(true);
             }
 
             if (!playerTalk.isTalking)
@@ -61,15 +70,15 @@ public class ITalk : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            playerInRange = false;
-            FlipTextBoxOnOff(false);
-
             PlayerTalk playerTalk = other.gameObject.GetComponentInParent<PlayerTalk>();
             if (playerTalk != null)
             {
-                playerTalk.FlipCanTalkTo(false);
+                playerTalk.FlipCanTalk(false);
                 playerTalk.speakingTo = null;
             }
+
+            playerInRange = false;
+            FlipTextBoxOnOff(false);
         }
     }
 }

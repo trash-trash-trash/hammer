@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc9147d74cefd7d46b287a41d417f8ea, type: 3}
+  m_Name: TutorialDialogue00
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
+  speaker: {fileID: 11400000, guid: f2ba8b9eac8622740a9aecfc4bd061e0, type: 2}
+  dialogueLines:
+  - dialogue: Another day on the open road...
+    isPlayer: 1
+    quest: {fileID: 0}
+    acceptQuest: 0
+    completeQuest: 0
+  - dialogue: I can press WASD or Control Stick Left to move around.
+    isPlayer: 1
+    quest: {fileID: 0}
+    acceptQuest: 0
+    completeQuest: 0

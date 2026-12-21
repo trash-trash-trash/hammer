@@ -25,6 +25,10 @@ public class CoinTracker : CoinInventory
             SpawnAndAddCoin(10, CoinType.Gold);
             SpawnAndAddCoin(10, CoinType.Silver);
         }
+        else
+        {
+            SpawnAndAddCoin(1, CoinType.Silver);
+        }
     }
 
     public void FlipCanPickUpCoins(bool input)
@@ -43,20 +47,21 @@ public class CoinTracker : CoinInventory
             silverCoins.Add(coin);
 
         base.AddCoin(coin);
+        coin.transform.parent = playerPhysicalBody.transform;
         AnnounceGoldCoinCount?.Invoke(goldCoins.Count);
         AnnounceSilverCoinCount?.Invoke(silverCoins.Count);
-
-        coin.transform.parent = playerPhysicalBody.transform;
     }
 
     public virtual void UseCoin(CoinBrain usedCoin)
     {
-        base.UseCoin(usedCoin);
-
         if (goldCoins.Contains(usedCoin))
             goldCoins.Remove(usedCoin);
         else if (silverCoins.Contains(usedCoin))
             silverCoins.Remove(usedCoin);
+        
+        base.UseCoin(usedCoin);
+        AnnounceGoldCoinCount?.Invoke(goldCoins.Count);
+        AnnounceSilverCoinCount?.Invoke(silverCoins.Count);
     }
 
     private void Update()

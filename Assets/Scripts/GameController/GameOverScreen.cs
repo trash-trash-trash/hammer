@@ -17,7 +17,7 @@ public class GameOverScreen : MonoBehaviour
 
     //TODO: redo
     //tie this to player spawning
-    void Start()
+    void Awake()
     {
         playerSpawn.AnnouncePlayerSpawned += SetPlayerHealth;
     }
