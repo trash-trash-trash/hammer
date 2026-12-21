@@ -29,11 +29,11 @@ public class CoinTrackerView : MonoBehaviour
         playerSpawn.AnnouncePlayerSpawned += GrabCoinTrackerFromPlayer;
     }
 
-    private void GrabCoinTrackerFromPlayer(GameObject obj)
+    private void GrabCoinTrackerFromPlayer(PlayerBrain playerBrain)
     {
         if (playerObj == null)
         {
-            playerObj = obj;
+            playerObj = playerBrain.physicalBody.gameObject;
 
             coinTracker = playerObj.GetComponentInParent<CoinTracker>();
             coinTracker.AnnounceGoldCoinCount += SetCoinText;
@@ -65,7 +65,7 @@ public class CoinTrackerView : MonoBehaviour
 
     void OnDestroy()
     {
-        if(coinTracker != null)
+        if (coinTracker != null)
         {
             coinTracker.AnnounceCoinCount -= SetCoinText;
             coinTracker.AnnounceSilverCoinCount -= SetCoinAbilityText;

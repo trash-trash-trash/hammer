@@ -6,9 +6,10 @@ public class GameController : MonoBehaviour
 
     public NailProjectilePool nailProjectilePool;
     public PlayerInputs playerInputs;
+    public PlayerSpawn playerSpawn;
     public Quit quit;
     public TimeManager timeManager;
-    
+
     void Awake()
     {
         Instance = this;
@@ -16,6 +17,12 @@ public class GameController : MonoBehaviour
 
     void Start()
     {
+        playerSpawn.AnnouncePlayerSpawned += SetPlayerInputs;
+    }
+
+    private void SetPlayerInputs(PlayerBrain playerBrain)
+    {
+        playerInputs = playerBrain.playerInputs;
         playerInputs.AnnounceEscape += TogglePause;
     }
 
@@ -32,6 +39,9 @@ public class GameController : MonoBehaviour
 
     void OnDestroy()
     {
-        playerInputs.AnnounceEscape -= TogglePause;
+        if(playerInputs != null)
+            playerInputs.AnnounceEscape -= TogglePause;
+        
+        playerSpawn.AnnouncePlayerSpawned -= SetPlayerInputs;
     }
 }

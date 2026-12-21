@@ -2,23 +2,22 @@ using UnityEngine;
 
 public class CheckpointView : MonoBehaviour
 {
-    public Color markedForPlayerSpawn = Color.gold;
-    public Color active = Color.lightBlue;
-    public Color idle = Color.lightCoral;
+    public Color markedForPlayerSpawn = Color.cyan;
+    public Color active = Color.gold;
+    public Color idle = Color.darkRed;
 
     public Checkpoint checkpoint;
 
     public MeshRenderer meshRenderer;
-    public TurnOffMeshRendererOnPlay turnOffMeshRenderer;
 
     void Start()
     {
-        checkpoint.AnnouncePlayerHitCheckpoint += SetColor;
+        checkpoint.AnnounceCheckpointState += SetColor;
     }
 
-    private void SetColor(Checkpoint newCheckpoint)
+    private void SetColor(CheckpointState newState)
     {
-        switch (newCheckpoint.currentState)
+        switch (newState)
         {
             case CheckpointState.MarkedForPlayerSpawn:
                 meshRenderer.material.color = markedForPlayerSpawn;
@@ -34,6 +33,6 @@ public class CheckpointView : MonoBehaviour
 
     void OnDestroy()
     {
-        checkpoint.AnnouncePlayerHitCheckpoint -= SetColor;
+        checkpoint.AnnounceCheckpointState -= SetColor;
     }
 }

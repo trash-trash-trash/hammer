@@ -5,7 +5,7 @@ public class TurnOffMeshRendererOnPlay : MonoBehaviour
 {
     public List<MeshRenderer> meshRenderers;
 
-    void Start()
+    void OnEnable()
     {
         foreach (MeshRenderer renderer in meshRenderers)
         {

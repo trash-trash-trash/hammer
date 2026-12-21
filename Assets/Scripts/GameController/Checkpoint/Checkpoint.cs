@@ -1,7 +1,6 @@
 using System;
 using UnityEngine;
 
-[Serializable]
 public enum CheckpointState
 {
     MarkedForPlayerSpawn,
@@ -14,18 +13,22 @@ public class Checkpoint : MonoBehaviour
     public CheckpointState currentState = CheckpointState.Idle;
 
     public event Action<Checkpoint> AnnouncePlayerHitCheckpoint;
+    public event Action<CheckpointState> AnnounceCheckpointState;
 
     public void ChangeCheckpointState(CheckpointState newState)
     {
         currentState = newState;
+        AnnounceCheckpointState?.Invoke(newState);
     }
 
-    public void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.tag == "Player" && currentState == CheckpointState.Active)
-        {
-            ChangeCheckpointState(CheckpointState.MarkedForPlayerSpawn);
-            AnnouncePlayerHitCheckpoint?.Invoke(this);
-        }
+        if (!other.CompareTag("Player"))
+            return;
+
+        if (currentState != CheckpointState.Active)
+            return;
+
+        AnnouncePlayerHitCheckpoint?.Invoke(this);
     }
 }

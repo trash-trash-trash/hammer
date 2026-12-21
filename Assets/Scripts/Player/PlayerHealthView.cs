@@ -26,22 +26,19 @@ public class PlayerHealthView : MonoBehaviour
         playerSpawn.AnnouncePlayerSpawned += SetPlayerSliders;
     }
 
-    private void SetPlayerSliders(GameObject obj)
+    private void SetPlayerSliders(PlayerBrain playerBrain)
     {
-        if (playerObj == null)
-        {
-            health = obj.GetComponentInParent<Health>();
+        health = playerBrain.playerHealth;
+        
+        healthSlider.maxValue = health.maxHP;
+        damageSlider.maxValue = health.maxHP;
 
-            healthSlider.maxValue = health.maxHP;
-            damageSlider.maxValue = health.maxHP;
+        previousHealth = health.currentHP;
 
-            previousHealth = health.currentHP;
+        healthSlider.value = previousHealth;
+        damageSlider.value = previousHealth;
 
-            healthSlider.value = previousHealth;
-            damageSlider.value = previousHealth;
-
-            health.AnnounceCurrentHealth += SetHealth;
-        }
+        health.AnnounceCurrentHealth += SetHealth;
     }
 
     private void SetHealth(int newHealth)

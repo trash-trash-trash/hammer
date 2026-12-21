@@ -626,6 +626,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaceObjectOnGround
   rb: {fileID: 1247514864842667069}
+  objectCollider: {fileID: 3189388899873864641}
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 1048576
+  raycastHeight: 1000
+  raycastDistance: 2000
+  showDebug: 1
+  debugDuration: 5
 --- !u!1 &4247517090300314457
 GameObject:
   m_ObjectHideFlags: 0
@@ -660,7 +668,7 @@ Transform:
   m_GameObject: {fileID: 4247517090300314457}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0, y: 2.41, z: -0}
+  m_LocalPosition: {x: -0, y: 0, z: -0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -694,9 +702,11 @@ MonoBehaviour:
   playerHealth: {fileID: 5290681323099667582}
   playerAttack: {fileID: 7765007690743188360}
   playerCoinToss: {fileID: 1083240281131238909}
+  playerInputs: {fileID: 6994053474641353022}
   playerHeal: {fileID: 41942997554020943}
   playerMovement: {fileID: 1433097073605801660}
   placeObjectOnGround: {fileID: 5885428680790648900}
+  playerStamina: {fileID: 2288079206774995839}
   spawnObj: {fileID: 5101650123415979182}
   idleObj: {fileID: 7945458887004981478}
   walkObj: {fileID: 185389160004299513}
@@ -1721,6 +1731,10 @@ PrefabInstance:
       propertyPath: playerTransform
       value: 
       objectReference: {fileID: 7244824218688079551}
+    - target: {fileID: 2023147750165059440, guid: 4c24a39d66f0f48478e5a09f7e78c86c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.67
+      objectReference: {fileID: 0}
     - target: {fileID: 3305305647922019873, guid: 4c24a39d66f0f48478e5a09f7e78c86c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1761,9 +1775,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4536616017881037370, guid: 4c24a39d66f0f48478e5a09f7e78c86c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 9.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 5596151173022444275, guid: 4c24a39d66f0f48478e5a09f7e78c86c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6059347964360674276, guid: 4c24a39d66f0f48478e5a09f7e78c86c, type: 3}
       propertyPath: m_Name
       value: Hammer
+      objectReference: {fileID: 0}
+    - target: {fileID: 7828024869026547821, guid: 4c24a39d66f0f48478e5a09f7e78c86c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7828024869026547821, guid: 4c24a39d66f0f48478e5a09f7e78c86c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 10.400001
       objectReference: {fileID: 0}
     - target: {fileID: 8871064896240509347, guid: 4c24a39d66f0f48478e5a09f7e78c86c, type: 3}
       propertyPath: m_LocalPosition.y

@@ -7,18 +7,28 @@ public class StaminaUI : MonoBehaviour
 
     public Slider staminaSlider;
 
-    //TODO: set when player spawns
+    public PlayerSpawn playerSpawn;
+
     void Awake()
     {
-        playerStamina.AnnounceStamina += UpdateStaminaUI;
+        playerSpawn.AnnouncePlayerSpawned += SetPlayerStamina;
     }
-    
+
+    private void SetPlayerStamina(PlayerBrain playerBrain)
+    {
+        if (playerStamina == null)
+        {
+            playerStamina = playerBrain.playerStamina;
+            playerStamina.AnnounceStamina += UpdateStaminaUI;
+        }
+    }
+
     private void UpdateStaminaUI(float stamina)
     {
         staminaSlider.value = stamina;
     }
 
-    private void OnDisable()
+    private void OnDestroy()
     {
         playerStamina.AnnounceStamina -= UpdateStaminaUI;
     }

@@ -26,6 +26,11 @@ public class Health : MonoBehaviour
         ChangeHP(maxHP);
     }
 
+    public void Kill()
+    {
+        ChangeHP(-maxHP);
+    }
+
     public void FlipCanTakeDamage(bool input)
     {
         canTakeDamage = input;

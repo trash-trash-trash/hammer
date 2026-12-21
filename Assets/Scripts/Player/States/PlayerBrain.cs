@@ -25,9 +25,11 @@ public class PlayerBrain : MonoBehaviour
     public Health playerHealth;
     public PlayerAttack playerAttack;
     public PlayerCoinToss playerCoinToss;
+    public PlayerInputs playerInputs;
     public PlayerHeal playerHeal;
     public PlayerMovement playerMovement;
     public PlaceObjectOnGround placeObjectOnGround;
+    public PlayerStamina playerStamina;
 
     public GameObject spawnObj;
     public GameObject idleObj;

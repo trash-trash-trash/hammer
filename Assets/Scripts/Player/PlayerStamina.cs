@@ -51,6 +51,14 @@ public class PlayerStamina : MonoBehaviour
         }
     }
 
+    public void ResetStamina()
+    {
+        StopRecoveryCoroutine();
+        isSprinting = false;
+        isExhausted = false;
+        stamina = maxStamina;
+    }
+
     private void SetStamina(float value)
     {
         value = Mathf.Clamp(value, 0f, maxStamina);

@@ -14,19 +14,27 @@ public class GameOverScreen : MonoBehaviour
     public Image blackBackground;
 
     public PlayerSpawn playerSpawn;
-    
+
     //TODO: redo
     //tie this to player spawning
     void Start()
     {
-        playerHealth.AnnounceIsAlive += OpenGameOverScreen;
+        playerSpawn.AnnouncePlayerSpawned += SetPlayerHealth;
+    }
+
+    private void SetPlayerHealth(PlayerBrain playerBrain)
+    {
+        if (playerHealth == null)
+        {
+            playerHealth = playerBrain.playerHealth;
+            playerHealth.AnnounceIsAlive += OpenGameOverScreen;
+        }
     }
 
     private void OpenGameOverScreen(bool isAlive)
     {
         if (!isAlive)
         {
-            playerHealth.AnnounceIsAlive -= OpenGameOverScreen;
             gameOverCanvasObj.SetActive(true);
             StartCoroutine(FadeToBlack());
         }
@@ -58,14 +66,16 @@ public class GameOverScreen : MonoBehaviour
 
     public void Retry()
     {
+        playerHealth.Res();
+        playerSpawn.Reset();
         gameOverCanvasObj.SetActive(false);
         blackBackground.color = new Color(0f, 0f, 0f, 0f);
-        playerHealth.Res();
         Debug.Log("RESPAWN FROM CHECKPOINT");
     }
 
     void OnDestroy()
     {
-        playerHealth.AnnounceIsAlive -= OpenGameOverScreen;
+        if (playerHealth != null)
+            playerHealth.AnnounceIsAlive -= OpenGameOverScreen;
     }
 }

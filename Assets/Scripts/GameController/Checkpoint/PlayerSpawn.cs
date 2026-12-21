@@ -4,11 +4,11 @@ using UnityEngine;
 public class PlayerSpawn : MonoBehaviour
 {
     public GameObject playerPrefab;
-    private GameObject playerObj = null;
+    public GameObject playerObj = null;
 
     public CheckpointController checkpointController;
 
-    public event Action<GameObject> AnnouncePlayerSpawned;
+    public event Action<PlayerBrain> AnnouncePlayerSpawned;
 
     public Transform physicalBody;
     public PlayerBrain playerBrain;
@@ -34,19 +34,7 @@ public class PlayerSpawn : MonoBehaviour
         if (playerBrain == null)
             playerBrain = playerObj.GetComponentInChildren<PlayerBrain>(true);
 
-        if (playerBrain == null)
-        {
-            Debug.LogError("PlayerBrain not found on player!");
-            return;
-        }
-
         physicalBody = playerBrain.physicalBody;
-
-        if (physicalBody == null)
-        {
-            Debug.LogError("PhysicalBody not assigned on PlayerBrain!");
-            return;
-        }
 
         physicalBody.position = checkpointController.currentCheckpoint.transform.position;
         physicalBody.rotation = checkpointController.currentCheckpoint.transform.rotation;
@@ -65,7 +53,15 @@ public class PlayerSpawn : MonoBehaviour
         health.AnnounceIsAlive -= Die;
         health.AnnounceIsAlive += Die;
 
-        AnnouncePlayerSpawned?.Invoke(playerObj);
+        AnnouncePlayerSpawned?.Invoke(playerBrain);
+        Debug.Log("Spawned " + playerObj);
+    }
+
+    public void Reset()
+    {
+        physicalBody.position = checkpointController.currentCheckpoint.transform.position;
+        physicalBody.rotation = checkpointController.currentCheckpoint.transform.rotation;
+        playerBrain.ChangeState(PlayerStates.Spawn);
     }
 
     private void Die(bool isAlive)

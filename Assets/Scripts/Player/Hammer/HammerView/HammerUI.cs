@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 public class HammerUI : MonoBehaviour
 {
+    public PlayerSpawn playerSpawn;
     public HammerBrain hammerBrain;
 
     public Slider hammerSlider;
@@ -22,10 +23,19 @@ public class HammerUI : MonoBehaviour
 
     void Start()
     {
+        playerSpawn.AnnouncePlayerSpawned += SetHammer;
         hammerSlider.SetValueWithoutNotify(0);
 
         backgroundImage.color = normalColor;
-        hammerBrain.AnnounceHammerState += SetHammerUI;
+    }
+
+    private void SetHammer(PlayerBrain playerBrain)
+    {
+        if(hammerBrain == null)
+        {
+            hammerBrain = playerBrain.hammerBrain;
+            hammerBrain.AnnounceHammerState += SetHammerUI;
+        }
     }
 
     private void SetHammerUI(HammerState hammerState)
@@ -157,5 +167,7 @@ public class HammerUI : MonoBehaviour
     {
         if (hammerBrain != null)
             hammerBrain.AnnounceHammerState -= SetHammerUI;
+        
+        playerSpawn.AnnouncePlayerSpawned -= SetHammer;
     }
 }
