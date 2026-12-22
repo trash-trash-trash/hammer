@@ -1,16 +1,59 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class DoorOpenedBySwitch : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public List<DoorSwitch> doorSwitches = new List<DoorSwitch>();
+
+    public Door door;
+
+    public bool allSwitchesActive = false;
+
     void Start()
     {
-        
+        foreach (DoorSwitch doorSwitch in doorSwitches)
+        {
+            doorSwitch.AnnounceSwitchActive += CheckAllSwitchesActive;
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    private void CheckAllSwitchesActive(bool switchIsActive)
     {
-        
+        if (switchIsActive)
+        {
+            if (ReturnAllSwitchesActive())
+            {
+                door.OpenDoor();
+            }
+        }
+        else
+        {
+            allSwitchesActive = false;
+            door.CloseDoor();
+        }
+    }
+
+    public bool ReturnAllSwitchesActive()
+    {
+        foreach (DoorSwitch doorSwitch in doorSwitches)
+        {
+            if (!doorSwitch.switchActive)
+            {
+                allSwitchesActive = false;
+                return false;
+            }
+        }
+
+        allSwitchesActive = true;
+        return true;
+    }
+
+    private void OnDestroy()
+    {
+        foreach (DoorSwitch doorSwitch in doorSwitches)
+        {
+            doorSwitch.AnnounceSwitchActive -= CheckAllSwitchesActive;
+        }
     }
 }

@@ -59,9 +59,9 @@ public class HealExplosion : MonoBehaviour
             healSphere.lossyScale.z
         ) * 0.5f;
 
-        float chargeMultiplier = Mathf.Clamp01(healCharge / 100f);
-
-        int damage = Mathf.RoundToInt(maxDamage * chargeMultiplier);
+        // float chargeMultiplier = Mathf.Clamp01(healCharge / 100f);
+        //
+        // int damage = Mathf.RoundToInt(maxDamage * chargeMultiplier);
 
         float timer = 0f;
 
@@ -97,9 +97,11 @@ public class HealExplosion : MonoBehaviour
 
                 Debug.Log("Heal Explosion Hit: " + target.name);
 
+                int damage = -100;
+
                 // Apply damage
-                if (health != null && damage > 0)
-                    health.ChangeHP(-damage);
+                if (health != null)
+                    health.ChangeHP(damage);
 
                 // Apply knockback
                 if (rb != null)
@@ -109,7 +111,7 @@ public class HealExplosion : MonoBehaviour
                     rb.isKinematic = false;
 
                     rb.AddExplosionForce(
-                        explosionForce * chargeMultiplier,
+                        explosionForce,// * chargeMultiplier,
                         explosionPosition,
                         explosionRadius,
                         upwardsModifier,
@@ -117,7 +119,7 @@ public class HealExplosion : MonoBehaviour
                     );
 
                     rb.AddForce(
-                        Vector3.up * verticalExplosionForce * chargeMultiplier,
+                        Vector3.up * verticalExplosionForce,// * chargeMultiplier,
                         ForceMode.Impulse
                     );
                 }

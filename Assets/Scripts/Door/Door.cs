@@ -1,16 +1,15 @@
-
 using UnityEngine;
 using System.Collections;
 
+public enum DoorState
+{
+    Open,
+    Closed,
+    Moving
+}
+
 public class Door : MonoBehaviour
 {
-    public enum DoorState
-    {
-        Open,
-        Closed,
-        Moving
-    }
-
     public enum MoveDirection
     {
         Left,
@@ -19,16 +18,13 @@ public class Door : MonoBehaviour
         Down
     }
 
-    [Header("Door Settings")]
-    public float doorMoveDistance = 3f;
+    [Header("Door Settings")] public float doorMoveDistance = 3f;
     public float moveDuration = 1f;
     public MoveDirection moveDirection = MoveDirection.Left;
 
-    [Header("References")]
-    public Collider doorCollider;
+    [Header("References")] public Collider doorCollider;
 
-    [Header("State")]
-    public DoorState currentState = DoorState.Closed;
+    [Header("State")] public DoorState currentState = DoorState.Closed;
 
     private Vector3 closedPosition;
     private Vector3 openPosition;
@@ -68,6 +64,8 @@ public class Door : MonoBehaviour
         if (currentState != DoorState.Closed)
             return;
 
+        doorCollider.enabled = true;
+        
         moveCoroutine = StartCoroutine(
             MoveDoor(closedPosition, openPosition, DoorState.Open)
         );
@@ -77,7 +75,9 @@ public class Door : MonoBehaviour
     {
         if (currentState != DoorState.Open)
             return;
-
+        
+        doorCollider.enabled = false;
+        
         moveCoroutine = StartCoroutine(
             MoveDoor(openPosition, closedPosition, DoorState.Closed)
         );
